@@ -11,6 +11,17 @@ import { api, formatInr } from '../services/api';
 import { INTEGRATION_POINTS } from '../services/integrations';
 import './BookingPage.css';
 
+const BOOKING_PREFS_KEY = 'asap_booking_prefs_v1';
+
+function readBookingPrefs() {
+  try {
+    const raw = localStorage.getItem(BOOKING_PREFS_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+}
+
 export default function BookingPage() {
   const { slug } = useParams();
   const [searchParams] = useSearchParams();
@@ -25,6 +36,8 @@ export default function BookingPage() {
       'Submit a holiday booking request with ASAP Holidays. Sample estimates are verified against live airline and hotel inventory before payment.',
   });
 
+  const savedPrefs = useMemo(() => readBookingPrefs(), []);
+
   const initialPkg = useMemo(() => {
     if (slug) {
       return packages.find((p) => p.slug === slug || p.id === slug) || packages[0];
@@ -33,12 +46,16 @@ export default function BookingPage() {
   }, [packages, slug]);
 
   const [selectedPkgId, setSelectedPkgId] = useState(initialPkg?.id || '');
-  const [departureCity, setDepartureCity] = useState('Mumbai');
-  const [travelDate, setTravelDate] = useState('');
-  const [adults, setAdults] = useState(Number(searchParams.get('adults')) || 2);
-  const [children, setChildren] = useState(Number(searchParams.get('children')) || 0);
-  const [hotelCategory, setHotelCategory] = useState(searchParams.get('hotel') || '4 Star');
-  const [offerCode, setOfferCode] = useState('');
+  const [departureCity, setDepartureCity] = useState(savedPrefs.departureCity || 'Mumbai');
+  const [travelDate, setTravelDate] = useState(savedPrefs.travelDate || '');
+  const [adults, setAdults] = useState(Number(searchParams.get('adults')) || Number(savedPrefs.adults) || 2);
+  const [children, setChildren] = useState(
+    searchParams.has('children') ? Number(searchParams.get('children')) || 0 : Number(savedPrefs.children) || 0
+  );
+  const [hotelCategory, setHotelCategory] = useState(
+    searchParams.get('hotel') || savedPrefs.hotelCategory || '4 Star'
+  );
+  const [offerCode, setOfferCode] = useState(savedPrefs.offerCode || '');
   const [travellerName, setTravellerName] = useState(user?.name || '');
   const [travellerEmail, setTravellerEmail] = useState(user?.email || '');
   const [travellerPhone, setTravellerPhone] = useState(user?.phone || '');
@@ -49,9 +66,27 @@ export default function BookingPage() {
   useEffect(() => {
     if (initialPkg && !selectedPkgId) {
       setSelectedPkgId(initialPkg.id);
-      setHotelCategory(searchParams.get('hotel') || initialPkg.hotelCategory);
+      setHotelCategory(searchParams.get('hotel') || savedPrefs.hotelCategory || initialPkg.hotelCategory);
     }
-  }, [initialPkg, selectedPkgId, searchParams]);
+  }, [initialPkg, selectedPkgId, searchParams, savedPrefs.hotelCategory]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        BOOKING_PREFS_KEY,
+        JSON.stringify({
+          departureCity,
+          travelDate,
+          adults,
+          children,
+          hotelCategory,
+          offerCode,
+        })
+      );
+    } catch {
+      // Ignore storage error
+    }
+  }, [departureCity, travelDate, adults, children, hotelCategory, offerCode]);
 
   const activePkg = useMemo(
     () => packages.find((p) => p.id === selectedPkgId) || initialPkg,

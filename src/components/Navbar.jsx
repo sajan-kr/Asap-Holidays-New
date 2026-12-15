@@ -138,7 +138,7 @@ export default function Navbar() {
                               Luxury Escapes
                             </Link>
                             <Link to="/destinations" onClick={closeMenus}>
-                              Explore All 16 Destinations
+                              Explore All {destinations.length || 42} Destinations
                             </Link>
                           </div>
                         </div>
@@ -183,7 +183,7 @@ export default function Navbar() {
                   <div className="asap-dropdown-menu" role="region" aria-label="Holiday tour packages menu">
                     <Link to="/packages" className="asap-dropdown-item" onClick={closeMenus}>
                       <strong>All Holiday Packages</strong>
-                      <small>32+ customizable itineraries with filters</small>
+                      <small>56+ customizable itineraries with filters</small>
                     </Link>
                     <Link to="/honeymoon-packages" className="asap-dropdown-item" onClick={closeMenus}>
                       <strong>Honeymoon Packages</strong>

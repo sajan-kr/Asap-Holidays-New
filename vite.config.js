@@ -11,7 +11,7 @@ export default defineConfig(() => {
     plugins: [
       react(),
       {
-        name: 'copy-unbundled-src-assets',
+        name: 'spa-static-host-artifacts',
         apply: 'build',
         closeBundle(error) {
           if (error) return;
@@ -20,6 +20,12 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, { recursive: true, force: true });
+          }
+
+          const indexHtml = path.join(distDir, 'index.html');
+          const notFoundHtml = path.join(distDir, '404.html');
+          if (fs.existsSync(indexHtml)) {
+            fs.copyFileSync(indexHtml, notFoundHtml);
           }
         },
       },

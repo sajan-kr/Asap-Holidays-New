@@ -13,6 +13,11 @@ async function startServer() {
 
   registerApiRoutes(app);
 
+  // Never rewrite unknown /api/* paths to SPA index.html
+  app.use('/api/*', (_req, res) => {
+    res.status(404).json({ error: 'API endpoint not found.' });
+  });
+
   if (config.nodeEnv !== 'production') {
     const vite = await createViteServer({
       server: { middlewareMode: true },
@@ -21,10 +26,18 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(process.cwd(), 'dist');
+    const srcAssetsDir = path.resolve(process.cwd(), 'src/assets');
+    if (fs.existsSync(srcAssetsDir)) {
+      app.use('/src/assets', express.static(srcAssetsDir, { maxAge: '7d' }));
+    }
     if (fs.existsSync(distDir)) {
-      app.use(express.static(distDir));
-      app.get('*', (_req, res) => {
-        res.sendFile(path.join(distDir, 'index.html'));
+      app.use(express.static(distDir, { maxAge: '1h' }));
+      app.get('*', (req, res, next) => {
+        // Do not serve SPA index.html for missing static files with extensions
+        if (path.extname(req.path)) {
+          return next();
+        }
+        return res.sendFile(path.join(distDir, 'index.html'));
       });
     }
   }

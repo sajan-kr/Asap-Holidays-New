@@ -38,7 +38,7 @@ export default function App() {
       <AuthProvider>
         <TravelDataProvider>
           <WishlistProvider>
-            <BrowserRouter>
+            <BrowserRouter basename={import.meta.env.BASE_URL}>
               <ScrollToTop />
               <MainLayout>
                 <Routes>
@@ -96,7 +96,9 @@ export default function App() {
                   <Route path="/admin" element={<AdminDashboardPage />} />
 
                   <Route path="/about" element={<AboutPage />} />
+                  <Route path="/about-us" element={<AboutPage />} />
                   <Route path="/contact" element={<ContactPage />} />
+                  <Route path="/contact-us" element={<ContactPage />} />
                   <Route path="/blog" element={<BlogListingPage />} />
                   <Route path="/blog/:slug" element={<BlogDetailsPage />} />
 

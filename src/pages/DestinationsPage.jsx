@@ -15,7 +15,7 @@ export default function DestinationsPage({ scope = 'all' }) {
   const pageMeta = {
     all: {
       title: 'Explore Destinations | ASAP Holidays',
-      description: 'Browse 16 international and domestic holiday destinations curated by ASAP Holidays.',
+      description: `Browse ${destinations.length || 42} international and domestic holiday destinations curated by ASAP Holidays.`,
       heading: 'Explore Holiday Destinations',
       subtitle: 'Discover visa-ready islands, European rail circuits, and domestic escapes across India.',
     },

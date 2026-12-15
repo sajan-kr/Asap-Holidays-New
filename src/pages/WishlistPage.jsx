@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Trash2 } from 'lucide-react';
 import PackageCard from '../components/PackageCard';
 import { EmptyState } from '../components/StateMessage';
@@ -8,6 +8,7 @@ import { useSeo } from '../hooks/useSeo';
 import './WishlistPage.css';
 
 export default function WishlistPage() {
+  const navigate = useNavigate();
   const { packages } = useTravelData();
   const { wishlistIds, clearWishlist } = useWishlist();
 
@@ -53,22 +54,13 @@ export default function WishlistPage() {
               title="Your wishlist is empty"
               description="Tap the heart icon on any holiday package to save it here for easy comparison."
               actionLabel="Browse Holiday Packages"
-              onAction={() => {
-                window.location.hash = '';
-              }}
+              onAction={() => navigate('/packages')}
             />
           ) : (
             <div className="dest-packages-grid">
               {savedPackages.map((pkg) => (
                 <PackageCard key={pkg.id} pkg={pkg} />
               ))}
-            </div>
-          )}
-          {savedPackages.length === 0 && (
-            <div style={{ textAlign: 'center', marginTop: '18px' }}>
-              <Link to="/packages" className="asap-btn asap-btn--primary">
-                Explore All Packages
-              </Link>
             </div>
           )}
         </div>

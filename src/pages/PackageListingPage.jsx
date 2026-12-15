@@ -11,32 +11,113 @@ import { formatInr } from '../services/api';
 import './PackageListingPage.css';
 
 const PAGE_SIZE = 9;
+const FILTER_STORAGE_KEY = 'asap_pkg_filters_v1';
+
+function readStoredFilters() {
+  try {
+    const raw = localStorage.getItem(FILTER_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+}
 
 export default function PackageListingPage({ presetCategory = 'all', presetTitle = '' }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const { packages, loading, error, refreshCatalog } = useTravelData();
 
-  const initialQuery = searchParams.get('q') || '';
+  const stored = useMemo(() => readStoredFilters(), []);
+  const hasUrlFilters =
+    searchParams.has('q') ||
+    searchParams.has('category') ||
+    searchParams.has('scope') ||
+    searchParams.has('duration') ||
+    searchParams.has('hotel') ||
+    searchParams.has('maxBudget') ||
+    searchParams.has('sort') ||
+    searchParams.has('page');
+
+  const initialQuery = searchParams.get('q') ?? (hasUrlFilters ? '' : stored.q || '');
+  const initialScope = searchParams.get('scope') ?? (hasUrlFilters ? 'all' : stored.scope || 'all');
   const initialCategory =
-    presetCategory !== 'all' ? presetCategory : searchParams.get('category') || 'all';
+    presetCategory !== 'all'
+      ? presetCategory
+      : searchParams.get('category') || (hasUrlFilters ? 'all' : stored.category || 'all');
+  const initialDuration = searchParams.get('duration') ?? (hasUrlFilters ? 'all' : stored.duration || 'all');
+  const initialHotel = searchParams.get('hotel') ?? (hasUrlFilters ? 'all' : stored.hotel || 'all');
+  const initialMaxBudget = Number(searchParams.get('maxBudget')) || (hasUrlFilters ? 275000 : Number(stored.maxBudget) || 275000);
+  const initialSort = searchParams.get('sort') ?? (hasUrlFilters ? 'popularity' : stored.sort || 'popularity');
+  const initialPage = Math.max(1, Number(searchParams.get('page')) || 1);
 
   const [query, setQuery] = useState(initialQuery);
   const debouncedQuery = useDebounce(query, 180);
-  const [tripScope, setTripScope] = useState('all'); // all | international | domestic
+  const [tripScope, setTripScope] = useState(initialScope); // all | international | domestic
   const [category, setCategory] = useState(initialCategory);
-  const [durationFilter, setDurationFilter] = useState('all'); // all | short | medium | long
-  const [hotelFilter, setHotelFilter] = useState('all');
-  const [maxBudget, setMaxBudget] = useState(275000);
-  const [sortBy, setSortBy] = useState('popularity'); // popularity | price-asc | price-desc | duration-asc
-  const [currentPage, setCurrentPage] = useState(1);
+  const [durationFilter, setDurationFilter] = useState(initialDuration); // all | short | medium | long
+  const [hotelFilter, setHotelFilter] = useState(initialHotel);
+  const [maxBudget, setMaxBudget] = useState(initialMaxBudget);
+  const [sortBy, setSortBy] = useState(initialSort); // popularity | price-asc | price-desc | duration-asc
+  const [currentPage, setCurrentPage] = useState(initialPage);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
 
   useScrollLock(mobileDrawerOpen);
 
   useEffect(() => {
-    setCategory(presetCategory !== 'all' ? presetCategory : searchParams.get('category') || 'all');
-    setCurrentPage(1);
+    if (presetCategory !== 'all') {
+      setCategory(presetCategory);
+      setCurrentPage(1);
+    } else if (searchParams.has('category')) {
+      setCategory(searchParams.get('category') || 'all');
+    }
+    if (searchParams.has('q')) {
+      setQuery(searchParams.get('q') || '');
+    }
   }, [presetCategory, searchParams]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        FILTER_STORAGE_KEY,
+        JSON.stringify({
+          q: query,
+          scope: tripScope,
+          category: presetCategory !== 'all' ? 'all' : category,
+          duration: durationFilter,
+          hotel: hotelFilter,
+          maxBudget,
+          sort: sortBy,
+        })
+      );
+    } catch {
+      // Ignore storage failures
+    }
+
+    const next = new URLSearchParams();
+    if (query.trim()) next.set('q', query.trim());
+    if (tripScope !== 'all') next.set('scope', tripScope);
+    if (presetCategory === 'all' && category !== 'all') next.set('category', category);
+    if (durationFilter !== 'all') next.set('duration', durationFilter);
+    if (hotelFilter !== 'all') next.set('hotel', hotelFilter);
+    if (maxBudget !== 275000) next.set('maxBudget', String(maxBudget));
+    if (sortBy !== 'popularity') next.set('sort', sortBy);
+    if (currentPage > 1) next.set('page', String(currentPage));
+
+    if (next.toString() !== searchParams.toString()) {
+      setSearchParams(next, { replace: true });
+    }
+  }, [
+    query,
+    tripScope,
+    category,
+    presetCategory,
+    durationFilter,
+    hotelFilter,
+    maxBudget,
+    sortBy,
+    currentPage,
+    searchParams,
+    setSearchParams,
+  ]);
 
   const pageHeading = presetTitle || (category !== 'all' ? `${category} Holiday Packages` : 'All Holiday Packages');
 
@@ -87,9 +168,12 @@ export default function PackageListingPage({ presetCategory = 'all', presetTitle
     setMaxBudget(275000);
     setSortBy('popularity');
     setCurrentPage(1);
-    if (searchParams.has('q') || searchParams.has('category')) {
-      setSearchParams({});
+    try {
+      localStorage.removeItem(FILTER_STORAGE_KEY);
+    } catch {
+      // Ignore storage error
     }
+    setSearchParams({}, { replace: true });
   };
 
   const filterPanelContent = (

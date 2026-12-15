@@ -347,7 +347,7 @@ export default function CustomizeTripPage() {
             {step === 1 && (
               <div className="custom-step-pane">
                 <h2>1. Where would you like to travel?</h2>
-                <p>Choose from our 16 flagship international and domestic destinations.</p>
+                <p>Choose from our 42 curated international and domestic destinations.</p>
                 <div className="custom-option-grid">
                   {destinations.map((dest) => (
                     <button

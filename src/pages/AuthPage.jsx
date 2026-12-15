@@ -139,6 +139,12 @@ export default function AuthPage() {
                 : 'Set up the first administrator credentials for this ASAP Holidays workspace. This one-time setup locks automatically once claimed.'}
             </p>
 
+            {adminStatus.staticMode && (
+              <div className="enquiry-form-error" role="status" style={{ marginBottom: '14px', background: '#fff7ed', borderColor: '#fed7aa', color: '#9a3412' }}>
+                Running in static preview mode without a backend server. Account sign-in requires the Node/Express server; trip planning, wishlist, and enquiries remain usable locally.
+              </div>
+            )}
+
             {error && (
               <div className="enquiry-form-error" role="alert" style={{ marginBottom: '14px' }}>
                 {error}

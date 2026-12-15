@@ -47,8 +47,8 @@ export default function Footer() {
               <li><Link to="/about">About Us</Link></li>
               <li><Link to="/blog">Travel Guides &amp; Blog</Link></li>
               <li><Link to="/customize-trip">Customize Your Trip</Link></li>
-              <li><Link to="/packages">Holiday Tour Packages</Link></li>
-              <li><Link to="/destinations">Explore Destinations</Link></li>
+              <li><Link to="/packages">Holiday Tour Packages (56+)</Link></li>
+              <li><Link to="/destinations">Explore Destinations (42)</Link></li>
             </ul>
           </div>
 
