@@ -1,0 +1,6 @@
+{
+  "name": "ASAP Holidays",
+  "description": "Tailor-made international and domestic holiday packages, interactive multi-step trip planning, and curated travel experiences by ASAP Holidays.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

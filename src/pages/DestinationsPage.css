@@ -1,0 +1,111 @@
+.dest-page-hero {
+  background: var(--color-bg-light);
+  border-bottom: 1px solid var(--color-border);
+  padding: 44px 0 36px;
+}
+
+.dest-page-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-ink-muted);
+  margin-bottom: 12px;
+}
+
+.dest-page-breadcrumb a:hover {
+  color: var(--color-primary);
+}
+
+.dest-page-hero h1 {
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.dest-page-hero p {
+  margin: 0 0 22px;
+  font-size: 15.5px;
+  color: var(--color-ink-muted);
+  max-width: 64ch;
+}
+
+.dest-page-scope-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dest-page-scope-links a {
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border-strong);
+  background: #ffffff;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-secondary);
+}
+
+.dest-page-scope-links a.is-active {
+  background: var(--color-secondary);
+  border-color: var(--color-secondary);
+  color: #ffffff;
+}
+
+.dest-page-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.dest-page-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  min-width: 280px;
+  flex: 1 1 280px;
+  max-width: 380px;
+}
+
+.dest-page-search svg {
+  color: var(--color-ink-muted);
+}
+
+.dest-page-search input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 14px;
+}
+
+.dest-page-regions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dest-page-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+@media (max-width: 960px) {
+  .dest-page-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .dest-page-grid {
+    grid-template-columns: 1fr;
+  }
+}

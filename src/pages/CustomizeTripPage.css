@@ -1,0 +1,365 @@
+.custom-trip-hero {
+  background: var(--color-bg-light);
+  border-bottom: 1px solid var(--color-border);
+  padding: 32px 0 24px;
+}
+
+.custom-hero-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.custom-hero-top h1 {
+  font-size: clamp(1.7rem, 2.8vw, 2.25rem);
+  font-weight: 800;
+}
+
+.custom-progress-meta {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--color-secondary);
+}
+
+.custom-progress-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-border);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.custom-progress-fill {
+  height: 100%;
+  background: var(--color-primary);
+  transition: width 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.custom-step-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.custom-step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--color-border);
+  background: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+}
+
+.custom-step-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.custom-step-btn.is-current {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+  color: var(--color-secondary);
+}
+
+.custom-step-btn.is-done {
+  border-color: var(--color-secondary);
+  color: var(--color-secondary);
+}
+
+.custom-planner-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(290px, 0.75fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.custom-step-card {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+}
+
+.custom-step-pane h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.custom-step-pane > p {
+  margin: 0 0 22px;
+  font-size: 14.5px;
+  color: var(--color-ink-muted);
+}
+
+.custom-option-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.custom-choice-card {
+  text-align: left;
+  padding: 15px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border-strong);
+  background: #ffffff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.custom-choice-card:hover {
+  border-color: var(--color-secondary);
+}
+
+.custom-choice-card.is-selected {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.custom-choice-card strong {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  color: var(--color-secondary);
+}
+
+.custom-choice-card small {
+  font-size: 12.5px;
+  color: var(--color-ink-muted);
+}
+
+.custom-pref-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.custom-date-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.custom-flex-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.custom-counter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.custom-counter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+
+.custom-counter-row strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 15px;
+}
+
+.custom-counter-row small {
+  font-size: 12.5px;
+  color: var(--color-ink-muted);
+}
+
+.custom-budget-box {
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-light);
+}
+
+.custom-budget-val {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--color-secondary);
+  margin-bottom: 12px;
+}
+
+.custom-review-table {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.custom-review-table > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 14px;
+}
+
+.custom-review-table > div:last-child {
+  border-bottom: none;
+}
+
+.custom-review-table span {
+  color: var(--color-ink-muted);
+}
+
+.custom-step-nav {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.custom-summary-card {
+  position: sticky;
+  top: calc(var(--header-height) + 20px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.custom-summary-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 4px;
+}
+
+.custom-summary-card h3 {
+  font-size: 19px;
+  margin-bottom: 14px;
+}
+
+.custom-summary-list {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13.5px;
+}
+
+.custom-summary-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.custom-summary-list span {
+  color: var(--color-ink-muted);
+}
+
+.custom-estimate-box {
+  background: var(--color-bg-light);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.custom-estimate-box small {
+  display: block;
+  font-size: 12px;
+  color: var(--color-ink-muted);
+}
+
+.custom-estimate-box strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  margin: 4px 0 8px;
+}
+
+.custom-success-card {
+  max-width: 720px;
+  margin: 0 auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: #ffffff;
+  padding: 40px 32px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.custom-success-card svg {
+  color: var(--color-success);
+}
+
+.custom-success-summary {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 8px 0;
+  text-align: left;
+}
+
+.custom-success-summary > div {
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--color-bg-light);
+}
+
+.custom-success-summary small {
+  display: block;
+  font-size: 12px;
+  color: var(--color-ink-muted);
+}
+
+.custom-success-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+@media (max-width: 960px) {
+  .custom-planner-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .custom-summary-card {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .custom-option-grid,
+  .custom-flex-options,
+  .custom-success-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .custom-step-card {
+    padding: 20px;
+  }
+}
