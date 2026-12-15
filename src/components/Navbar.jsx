@@ -413,7 +413,7 @@ export default function Navbar() {
               <div className="asap-mobile-support-card">
                 <a href="tel:+91-9205129996">
                   <Phone size={14} /> +91-9205129996
-                </a>
+                </a> 
                 <a href="mailto:web@asapholidays.com">
                   <Mail size={14} /> web@asapholidays.com
                 </a>
