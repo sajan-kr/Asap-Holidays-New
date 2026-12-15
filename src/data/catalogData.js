@@ -877,16 +877,59 @@ const RAW_DESTINATIONS = [
   },
 ];
 
-export const SEED_DESTINATIONS = RAW_DESTINATIONS;
+function buildDestination(dest) {
+  const visaFree =
+    dest.type === 'international' &&
+    /visa-free|visa free|visa on arrival/i.test(dest.visaPolicy || '');
+  const weekendFriendly =
+    dest.type === 'domestic'
+      ? ['goa', 'kerala', 'rajasthan', 'himachal-pradesh', 'pondicherry', 'coorg', 'rishikesh', 'varanasi', 'meghalaya'].includes(dest.slug)
+      : ['dubai', 'thailand', 'singapore', 'malaysia', 'sri-lanka', 'maldives', 'oman'].includes(dest.slug);
 
-const destMap = new Map(RAW_DESTINATIONS.map((d) => [d.slug, d]));
+  return {
+    ...dest,
+    visaFree,
+    weekendFriendly,
+    attractions: dest.attractions || dest.highlights || [],
+    travelTips: dest.travelTips || [
+      `Ideal travel window for ${dest.name} is ${dest.bestTime}; reserve popular stays 45–60 days early in peak months.`,
+      `Keep flight arrival and departure buffers relaxed—ASAP Holidays matches transfers around real check-in timings.`,
+      dest.type === 'international'
+        ? `Carry 6+ months passport validity and follow entry rules (${dest.visaPolicy}).`
+        : 'Carry valid government photo ID for domestic flights, ferries, and heritage monuments.',
+      `Pack weather-appropriate layers and light walking footwear for guided excursions in ${dest.name}.`,
+    ],
+    faqs: dest.faqs || [
+      {
+        q: `How many nights are ideal for a ${dest.name} holiday?`,
+        a: `Most travellers choose ${dest.idealDuration} to explore headline sights across ${dest.name} without rushing transfers.`,
+      },
+      {
+        q: `When is the best time to visit ${dest.name}?`,
+        a: `${dest.bestTime} typically offers the most comfortable weather and visibility across ${dest.name}.`,
+      },
+      {
+        q: `Are ${dest.name} packages customizable with flights and hotel upgrades?`,
+        a: `Yes. Every ${dest.name} itinerary can be customized by stay category (3 Star, 4 Star, Boutique Resort, or 5 Star), room count, and departure city.`,
+      },
+    ],
+  };
+}
+
+export const SEED_DESTINATIONS = RAW_DESTINATIONS.map(buildDestination);
+
+const destMap = new Map(SEED_DESTINATIONS.map((d) => [d.slug, d]));
 
 function buildPackage(spec) {
-  const dest = destMap.get(spec.destinationSlug) || RAW_DESTINATIONS[0];
+  const dest = destMap.get(spec.destinationSlug) || SEED_DESTINATIONS[0];
   const nights = spec.nights || 5;
   const days = nights + 1;
   const originalPriceInr = Math.round(spec.samplePriceInr * 1.16);
+  const discountPercent = Math.round(((originalPriceInr - spec.samplePriceInr) / originalPriceInr) * 100);
   const gallery = spec.gallery || dest.gallery || [dest.image, IMG.maldives, IMG.bali];
+  const flightsIncluded = Boolean(spec.flightsIncluded);
+  const mealsIncluded = spec.mealsIncluded !== false;
+  const sightseeingIncluded = spec.sightseeingIncluded !== false;
 
   const itinerary = Array.from({ length: days }, (_, idx) => {
     const dayNum = idx + 1;
@@ -917,7 +960,7 @@ function buildPackage(spec) {
       title: `${highlight} & Curated Local Experiences`,
       summary: `Spend today exploring ${highlight} in ${dest.name} with pre-sequenced timings, private transfers, and unhurried photo stops.`,
       stay: `${dest.name} (${spec.hotelCategory})`,
-      meals: 'Daily Breakfast',
+      meals: spec.category === 'Cruise' ? 'All Main Meals Aboard' : 'Daily Breakfast',
       activities: [highlight, activity].filter(Boolean),
     };
   });
@@ -935,15 +978,39 @@ function buildPackage(spec) {
     days,
     originalPriceInr,
     samplePriceInr: spec.samplePriceInr,
+    discountPercent,
     currency: 'INR',
     rating: spec.rating || 4.8,
     reviewCount: spec.reviewCount || 48,
     popularityScore: spec.popularityScore || 88,
     hotelCategory: spec.hotelCategory,
+    flightsIncluded,
+    mealsIncluded,
+    sightseeingIncluded,
     image: spec.image || dest.image,
     gallery,
     shortSummary: spec.shortSummary,
     highlights: spec.highlights,
+    flightInfo: {
+      includedInSample: flightsIncluded,
+      departureHubs: ['Mumbai', 'Delhi NCR', 'Bengaluru', 'Chennai', 'Hyderabad'],
+      summary: flightsIncluded
+        ? 'Sample fare factors economy round-trip connections from major Indian hubs (verified live before ticketing).'
+        : 'Flexible flight add-on: Pair round-trip airfare from your preferred departure city on your final verified quote.',
+    },
+    transferInfo: {
+      arrival: 'Private meet-and-greet airport / pier / station pickup',
+      intercity:
+        spec.category === 'Group Tours'
+          ? 'Luxury air-conditioned touring coach with tour manager'
+          : spec.category === 'Cruise'
+          ? 'Port shuttle transfers & cruise embarkation support'
+          : 'Private air-conditioned sedan/SUV or scheduled scenic transfers',
+    },
+    mealsInfo: {
+      plan: spec.category === 'Cruise' ? 'Full Board Aboard + City Breakfasts' : 'Daily Breakfast Included',
+      notes: 'Vegetarian, Jain, and special dietary meal requests coordinated directly with hotels.',
+    },
     hotelInfo: [
       {
         name: `${dest.name} Signature ${spec.hotelCategory} Retreat`,
@@ -955,13 +1022,14 @@ function buildPackage(spec) {
     activities: spec.activities,
     inclusions: [
       `${nights} nights accommodation in verified ${spec.hotelCategory} stays`,
-      'Daily breakfast at all properties',
+      spec.category === 'Cruise' ? 'Daily breakfast & all main dining meals aboard ship' : 'Daily breakfast at all properties',
+      flightsIncluded ? 'Indicative round-trip economy flight allowance (verified at booking)' : 'Optional return flights from Mumbai, Delhi, Bengaluru & major cities',
       'Private airport / railway transfers on arrival and departure',
       'Curated sightseeing & excursions as per itinerary',
       dest.type === 'international' ? 'Visa documentation guidance & support' : '24x7 domestic trip coordinator support',
     ],
     exclusions: [
-      'International / domestic airfare unless bundled in verified quote',
+      flightsIncluded ? 'Airline baggage upgrades & peak-season fare differentials' : 'International / domestic airfare unless bundled in verified quote',
       'Visa embassy fees, travel insurance, and peak-season surcharges',
       'Personal expenses, tips, and optional add-on excursions',
     ],
@@ -984,6 +1052,22 @@ function buildPackage(spec) {
         rating: 4.8,
         date: 'October 2026',
         comment: `Sample verified review: Clear pre-trip checklist and responsive WhatsApp advisor made our ${dest.name} holiday stress-free.`,
+      },
+    ],
+    faqs: [
+      {
+        q: `Can I adjust the nights or hotel category in ${spec.title}?`,
+        a: `Yes. Use the Stay Category selector or click Customize This Package to adjust nights, flights, and excursions before requesting a verified quote.`,
+      },
+      {
+        q: 'Are flights included in the displayed sample starting price?',
+        a: flightsIncluded
+          ? 'This sample estimate factors indicative flight connections; exact airline schedules are confirmed live based on your departure city and travel dates.'
+          : 'Displayed rates cover vetted stays, transfers, breakfasts, and sightseeing. Return flights from your chosen Indian city can be bundled into your live quote.',
+      },
+      {
+        q: 'What is the cancellation policy before confirming?',
+        a: 'Submitting a quote or booking request carries zero card charge. Exact supplier cancellation timelines are shared transparently in writing before final confirmation.',
       },
     ],
     policies: {
@@ -1958,6 +2042,116 @@ const PACKAGE_SPECS = [
     highlights: ['3N Siem Reap boutique hub', '2N Phnom Penh riverfront', '3-day Angkor archaeological pass', 'Private English-speaking historian'],
     activities: ['Angkor Wat dawn reflection tour', 'Bayon & Ta Prohm temple loop', 'Tonlé Sap stilt village boat'],
   },
+  // 3 Group Tours Packages (bringing catalog to 62 total packages)
+  {
+    id: 'pkg-57',
+    slug: 'europe-grand-capitals-group-tour',
+    title: 'Europe Capitals & Alps Small-Group Tour',
+    destinationSlug: 'france',
+    category: 'Group Tours',
+    nights: 9,
+    samplePriceInr: 174500,
+    hotelCategory: '4 Star',
+    flightsIncluded: true,
+    popularityScore: 93,
+    rating: 4.9,
+    reviewCount: 74,
+    image: IMG.paris,
+    shortSummary: 'Escorted 16-guest European circuit uniting Paris landmarks, Swiss alpine peaks, and Italian canals with a dedicated tour director.',
+    highlights: ['3N Paris + 3N Lucerne + 3N Venice/Milan', 'Eurocoach luxury transfers', 'Mt. Titlis Rotair gondola included', 'Indicative flights & breakfasts included'],
+    activities: ['Eiffel Tower & Seine cruise', 'Lucerne lakeside walk & Mt. Titlis', 'Venice St. Mark’s guided tour'],
+  },
+  {
+    id: 'pkg-58',
+    slug: 'japan-golden-route-group-departure',
+    title: 'Japan Golden Route Small-Group Discovery',
+    destinationSlug: 'japan',
+    category: 'Group Tours',
+    nights: 7,
+    samplePriceInr: 162000,
+    hotelCategory: '4 Star',
+    flightsIncluded: true,
+    popularityScore: 90,
+    rating: 4.8,
+    reviewCount: 52,
+    image: IMG.japan,
+    shortSummary: 'Structured small-group departure linking Tokyo shrines, Mt. Fuji 5th Station, and Kyoto bamboo groves by Shinkansen.',
+    highlights: ['3N Tokyo + 1N Hakone + 3N Kyoto/Osaka', 'Shinkansen reserved seats', 'English-speaking Japan tour lead', 'Fushimi Inari & Nara deer park'],
+    activities: ['Asakusa Senso-ji walk', 'Lake Ashi cruise & Mt. Fuji view', 'Arashiyama bamboo grove'],
+  },
+  {
+    id: 'pkg-59',
+    slug: 'rajasthan-golden-triangle-group-circuit',
+    title: 'Golden Triangle & Jaipur Small-Group Heritage',
+    destinationSlug: 'rajasthan',
+    category: 'Group Tours',
+    nights: 5,
+    samplePriceInr: 31500,
+    hotelCategory: '4 Star',
+    flightsIncluded: false,
+    popularityScore: 87,
+    rating: 4.8,
+    reviewCount: 68,
+    image: IMG.rajasthan,
+    shortSummary: 'Guaranteed-departure small-group trail covering Old Delhi, Taj Mahal sunrise in Agra, and Jaipur Amer Fort.',
+    highlights: ['2N Delhi + 1N Agra + 2N Jaipur', 'Sunrise Taj Mahal guided entry', 'Amer Fort & City Palace circuit', 'Private AC tempo coach'],
+    activities: ['Taj Mahal dawn photography walk', 'Fatehpur Sikri courtyard tour', 'Hawa Mahal & bazaar walk'],
+  },
+  // 3 Cruise Holidays Packages
+  {
+    id: 'pkg-60',
+    slug: 'singapore-penang-ocean-cruise-escape',
+    title: 'Singapore Marina & Penang Royal Cruise',
+    destinationSlug: 'singapore',
+    category: 'Cruise',
+    nights: 5,
+    samplePriceInr: 79500,
+    hotelCategory: '4 Star',
+    flightsIncluded: true,
+    popularityScore: 92,
+    rating: 4.9,
+    reviewCount: 91,
+    image: IMG.dubai,
+    shortSummary: 'Combine two hotel nights in Singapore with a three-night ocean-view cabin sailing to Penang with full dining aboard.',
+    highlights: ['2N Singapore city stay + 3N ocean cruise', 'Full-board cruise dining & shows', 'Gardens by the Bay & Sentosa access', 'Port & airport transfers included'],
+    activities: ['Marina Bay evening laser walk', 'Ocean-deck pool & Broadway shows', 'Penang George Town shore stop'],
+  },
+  {
+    id: 'pkg-61',
+    slug: 'norway-fjords-luxury-cruise-voyage',
+    title: 'Norwegian Fjords & Bergen Scenic Cruise',
+    destinationSlug: 'norway',
+    category: 'Cruise',
+    nights: 7,
+    samplePriceInr: 189000,
+    hotelCategory: '5 Star',
+    flightsIncluded: false,
+    popularityScore: 89,
+    rating: 4.9,
+    reviewCount: 39,
+    image: IMG.swiss,
+    shortSummary: 'Sail deep into Geirangerfjord and Flåm waterfalls aboard a balcony-stateroom Nordic ship departing Bergen.',
+    highlights: ['2N Bergen harbour hotel + 5N fjord cruise', 'Private veranda ocean stateroom', 'Geirangerfjord & Flåm scenic passage', 'All main onboard dining included'],
+    activities: ['Flåm Railway waterfall excursion', 'Geiranger Eagle Road lookout', 'Bryggen Wharf heritage stroll'],
+  },
+  {
+    id: 'pkg-62',
+    slug: 'lakshadweep-island-coastal-cruise',
+    title: 'Mumbai to Lakshadweep Island Cruise',
+    destinationSlug: 'lakshadweep',
+    category: 'Cruise',
+    nights: 4,
+    samplePriceInr: 44900,
+    hotelCategory: '4 Star',
+    flightsIncluded: false,
+    popularityScore: 91,
+    rating: 4.8,
+    reviewCount: 84,
+    image: IMG.maldives,
+    shortSummary: 'No-passport island voyage sailing from Mumbai straight to Kadmat lagoon shores with ocean-view cabins and reef shore stops.',
+    highlights: ['4N ocean-view cruise stateroom', 'All buffet meals & deck entertainment', 'Kadmat turquoise shore excursion', 'Lakshadweep entry permit included'],
+    activities: ['Arabian Sea sunset deck lounge', 'Kadmat lagoon glass-bottom boat', 'Onboard live acoustic evenings'],
+  },
 ];
 
 export const SEED_PACKAGES = PACKAGE_SPECS.map(buildPackage);
@@ -2278,6 +2472,42 @@ export const SEED_BLOGS = [
     content: [
       'Trying to squeeze Jaipur, Jaisalmer, Jodhpur, and Udaipur into five nights turns a heritage holiday into a marathon highway drive.',
       'Give Udaipur at least two sunset evenings beside Lake Pichola and use domestic flights or split 6-night circuits between Jaipur and Jodhpur so every fort visit feels unhurried.',
+    ],
+    featured: false,
+  },
+  {
+    id: 'blog-11',
+    slug: 'visa-free-international-holidays-from-india',
+    title: 'Best Visa-Free & Easy-Entry International Holidays from India in 2026',
+    category: 'Visa & Planning',
+    author: 'Rhea Nair',
+    authorRole: 'Senior Destination Specialist',
+    publishedDate: 'July 14, 2026',
+    readTime: '5 min read',
+    destinationSlug: 'thailand',
+    image: IMG.thailand,
+    excerpt: 'From Maldives and Thailand to Mauritius, Malaysia, and Seychelles—zero embassy queues and effortless short-notice departures.',
+    content: [
+      'For spontaneous anniversary trips or long-weekend school holidays, visa-free and free visa-on-arrival countries let you plan 10 to 14 days before departure.',
+      'Maldives, Thailand, Malaysia, Mauritius, Seychelles, Sri Lanka, and Kazakhstan require only valid six-month passports, confirmed return tickets, and simple digital arrival forms.',
+    ],
+    featured: false,
+  },
+  {
+    id: 'blog-12',
+    slug: 'first-time-cruise-and-island-packing-guide',
+    title: 'First-Time Cruise Holidays: Choosing Cabins, Dining Plans & Shore Stops',
+    category: 'Cruise Guides',
+    author: 'Ananya Deshmukh',
+    authorRole: 'Curated Experiences Lead',
+    publishedDate: 'July 02, 2026',
+    readTime: '4 min read',
+    destinationSlug: 'singapore',
+    image: IMG.dubai,
+    excerpt: 'Why mid-ship balcony cabins deliver calmer sailing, and how to pair two pre-cruise city nights before embarkation.',
+    content: [
+      'Booking your flight at least one day prior to port embarkation protects your cruise holiday against airline delays while letting you enjoy Marina Bay or Bergen before boarding.',
+      'Mid-deck cabins minimize ocean swell, making Singapore–Penang and Norwegian Fjord sailings remarkably comfortable even for first-time cruisers and senior travellers.',
     ],
     featured: false,
   },

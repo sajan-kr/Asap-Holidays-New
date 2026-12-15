@@ -161,6 +161,91 @@
   gap: 24px;
 }
 
+.dest-tips-wrap {
+  margin-top: 28px;
+}
+
+.dest-tips-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dest-tips-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--color-ink-muted);
+  line-height: 1.55;
+}
+
+.dest-tips-list svg {
+  color: var(--color-primary);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.dest-faq-wrap {
+  max-width: 840px;
+}
+
+.dest-faq-list {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dest-faq-item {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.dest-faq-item.is-open {
+  border-color: var(--color-primary);
+}
+
+.dest-faq-trigger {
+  width: 100%;
+  padding: 15px 18px;
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--color-secondary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.dest-faq-trigger svg {
+  flex-shrink: 0;
+  transition: transform var(--transition-fast);
+}
+
+.dest-faq-item.is-open .dest-faq-trigger svg {
+  transform: rotate(180deg);
+  color: var(--color-primary);
+}
+
+.dest-faq-answer {
+  margin: 0;
+  padding: 0 18px 16px;
+  font-size: 13.5px;
+  color: var(--color-ink-muted);
+  line-height: 1.6;
+}
+
 @media (max-width: 980px) {
   .dest-facts-grid,
   .dest-packages-grid {
@@ -179,3 +264,4 @@
     grid-template-columns: 1fr;
   }
 }
+

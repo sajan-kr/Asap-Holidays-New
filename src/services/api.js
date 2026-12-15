@@ -180,6 +180,21 @@ export const api = {
       }
     ),
 
+  subscribeNewsletter: (email) =>
+    withBackendFallback(
+      () => request('/api/newsletter', { method: 'POST', body: { email } }),
+      () => {
+        const sub = {
+          id: `sub-local-${Date.now().toString(36)}`,
+          email: String(email || '').trim().toLowerCase(),
+          createdAt: new Date().toISOString(),
+          isStaticPreviewDraft: true,
+        };
+        saveStaticDraftRecord('asap_static_newsletter_v1', sub);
+        return { subscriber: sub, staticPreviewMode: true };
+      }
+    ),
+
   submitBookingRequest: (payload, token) =>
     withBackendFallback(
       () => request('/api/bookings', { method: 'POST', body: payload, token }),

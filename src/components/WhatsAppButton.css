@@ -107,10 +107,20 @@
   cursor: not-allowed;
 }
 
+@media (max-width: 980px) {
+  .wa-widget.is-pkg-detail {
+    bottom: 76px;
+  }
+}
+
 @media (max-width: 640px) {
   .wa-widget {
     right: 14px;
     bottom: 14px;
+  }
+
+  .wa-widget.is-pkg-detail {
+    bottom: 76px;
   }
 
   .wa-fab {

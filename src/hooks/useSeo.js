@@ -17,5 +17,22 @@ export function useSeo({ title, description }) {
       if (ogDesc) ogDesc.setAttribute('content', description);
       if (twDesc) twDesc.setAttribute('content', description);
     }
+    const currentUrl = window.location.origin + window.location.pathname;
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', currentUrl);
+
+    let ogUrl = document.querySelector('meta[property="og:url"]');
+    if (!ogUrl) {
+      ogUrl = document.createElement('meta');
+      ogUrl.setAttribute('property', 'og:url');
+      document.head.appendChild(ogUrl);
+    }
+    ogUrl.setAttribute('content', currentUrl);
   }, [title, description]);
 }
+

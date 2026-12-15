@@ -1,772 +1,989 @@
-/* Hero Section */
-.pyt-hero {
+/* 2 & 3. Hero Section + Floating Search Panel */
+.hero-editorial {
   position: relative;
-  min-height: 490px;
+  min-height: 580px;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 56px 0;
+  align-items: flex-end;
+  padding: 54px 0 42px;
+  background: var(--color-dark-surface);
+  overflow: visible;
+}
+
+.hero-media-frame {
+  position: absolute;
+  inset: 0;
   overflow: hidden;
 }
 
-.pyt-hero-media {
-  position: absolute;
-  inset: 0;
-}
-
-.pyt-hero-media img {
+.hero-media-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: opacity 420ms ease;
 }
 
-.pyt-hero-scrim {
+.hero-contrast-scrim {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(16, 20, 28, 0.56) 0%,
-    rgba(16, 20, 28, 0.44) 55%,
-    rgba(16, 20, 28, 0.7) 100%
+    rgba(17, 24, 39, 0.56) 0%,
+    rgba(17, 24, 39, 0.42) 45%,
+    rgba(17, 24, 39, 0.84) 100%
   );
 }
 
-.pyt-hero-inner {
+.hero-content-wrap {
   position: relative;
-  z-index: 2;
-  text-align: center;
+  z-index: 5;
   display: flex;
   flex-direction: column;
-  align-items: center;
-}
-
-.pyt-hero-title {
-  color: #ffffff;
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 4.2vw, 3.35rem);
-  font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.025em;
-  max-width: 18ch;
-  margin-bottom: 12px;
-}
-
-.pyt-hero-script {
-  font-family: var(--font-script);
-  font-size: 1.24em;
-  font-weight: 700;
-  color: var(--color-primary);
-  display: inline-block;
-  letter-spacing: 0;
-}
-
-.pyt-hero-sub {
-  margin: 0 0 26px;
-  color: rgba(255, 255, 255, 0.92);
-  font-size: 16px;
-  max-width: 54ch;
-}
-
-.pyt-hero-search-wrap {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-}
-
-.pyt-hero-actions {
-  margin-top: 18px;
-}
-
-.pyt-hero-plan-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-family: var(--font-display);
-  font-size: 13.5px;
-  font-weight: 600;
-  color: #ffffff;
-  background: rgba(32, 32, 32, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  padding: 9px 16px;
-  border-radius: 999px;
-  transition: background-color var(--transition-fast), border-color var(--transition-fast);
-}
-
-.pyt-hero-plan-link:hover {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-}
-
-/* Section 1: Explore the world's favourites (Dark section) */
-.pyt-favourites {
-  background: var(--color-dark-surface);
-  color: #ffffff;
-  padding: 56px 0;
-}
-
-.pyt-favourites-layout {
-  display: grid;
-  grid-template-columns: 270px minmax(0, 1fr);
   gap: 32px;
-  align-items: start;
 }
 
-.pyt-section-eyebrow {
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--color-primary);
-  margin-bottom: 8px;
+.hero-top-grid {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
 }
 
-.pyt-favourites-sidebar h2 {
+.hero-copy-block {
+  max-width: 660px;
   color: #ffffff;
-  font-size: 28px;
-  font-weight: 800;
-  line-height: 1.18;
+}
+
+.hero-kicker {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #ffb866;
   margin-bottom: 10px;
 }
 
-.pyt-favourites-sidebar p {
-  margin: 0 0 18px;
-  font-size: 13.5px;
-  color: #b8bec9;
-}
-
-.pyt-fav-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 20px;
-}
-
-.pyt-fav-chip {
-  font-family: var(--font-display);
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: #e5e7eb;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 6px;
-  padding: 7px 11px;
-  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
-}
-
-.pyt-fav-chip:hover,
-.pyt-fav-chip.is-active {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
+.hero-copy-block h1 {
   color: #ffffff;
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 4.1vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin-bottom: 14px;
 }
 
-.pyt-fav-all-link {
+.hero-copy-block p {
+  margin: 0 0 22px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 56ch;
+}
+
+.hero-cta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.hero-ghost-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
+  padding: 12px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(17, 24, 39, 0.45);
+  color: #ffffff;
   font-family: var(--font-display);
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
-  color: var(--color-primary);
+  white-space: nowrap;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
-.pyt-carousel-shell {
-  min-width: 0;
+.hero-ghost-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #ffffff;
+}
+
+.hero-trust-inline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.hero-slide-controls {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  align-items: flex-end;
+  gap: 10px;
 }
 
-.pyt-carousel-controls-top {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
+.hero-slide-caption {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(17, 24, 39, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  padding: 7px 12px;
+  transition: border-color var(--transition-fast);
 }
 
-.pyt-arrow-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid var(--color-border-strong);
-  background: #ffffff;
-  color: var(--color-secondary);
+.hero-slide-caption:hover {
+  border-color: var(--color-primary);
+}
+
+.hero-slide-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(17, 24, 39, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 4px 8px;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.hero-slide-btns button {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
-.pyt-arrow-btn:hover {
+.hero-slide-btns button:hover {
+  background: var(--color-primary);
+}
+
+.hero-floating-search {
+  width: 100%;
+}
+
+/* 4. Trust Strip */
+.trust-strip-section {
+  background: var(--color-bg-light);
+  border-bottom: 1px solid var(--color-border);
+  padding: 26px 0;
+}
+
+.trust-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.trust-strip-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.trust-strip-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: var(--color-bg-warm);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.trust-strip-item strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-heading);
+  margin-bottom: 2px;
+}
+
+.trust-strip-item p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--color-ink-muted);
+  line-height: 1.45;
+}
+
+/* 5. Editorial Destination Mosaic (International) */
+.intl-editorial-mosaic {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 230px;
+  gap: 16px;
+}
+
+.editorial-dest-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: block;
+  background: var(--color-dark-surface);
+}
+
+.editorial-dest-card.is-featured {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.editorial-dest-card.is-portrait {
+  grid-row: span 2;
+}
+
+.editorial-dest-card.is-landscape {
+  grid-column: span 1;
+  grid-row: span 1;
+}
+
+.editorial-dest-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-dest-card:hover img {
+  transform: scale(1.05);
+}
+
+.editorial-dest-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(17, 24, 39, 0.08) 25%,
+    rgba(17, 24, 39, 0.78) 100%
+  );
+}
+
+.editorial-dest-content {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 18px 20px;
+  color: #ffffff;
+  z-index: 2;
+}
+
+.editorial-dest-meta {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.84);
+  margin-bottom: 4px;
+}
+
+.editorial-dest-content h3 {
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.editorial-dest-card.is-featured h3 {
+  font-size: 26px;
+}
+
+.editorial-dest-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.editorial-dest-bottom span:first-child {
+  font-weight: 600;
+  color: #ffb866;
+}
+
+.editorial-dest-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #ffffff;
+  opacity: 0.9;
+  transition: transform var(--transition-fast);
+}
+
+.editorial-dest-card:hover .editorial-dest-link {
+  transform: translateX(3px);
+}
+
+/* 6 & 10 & 11. Package Grids + Tabs */
+.home-tabs-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 22px;
+  scrollbar-width: none;
+}
+
+.home-tab-btn {
+  padding: 9px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background: #ffffff;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-heading);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.home-tab-btn:hover {
   border-color: var(--color-primary);
   color: var(--color-primary);
 }
 
-.pyt-arrow-btn--dark {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.2);
-  color: #ffffff;
-}
-
-.pyt-arrow-btn--dark:hover {
+.home-tab-btn.is-active {
   background: var(--color-primary);
   border-color: var(--color-primary);
   color: #ffffff;
 }
 
-.pyt-fav-track {
-  display: flex;
-  gap: 16px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding-bottom: 6px;
-  scrollbar-width: thin;
+.home-pkg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
 }
 
-.pyt-fav-card {
-  flex: 0 0 262px;
-  scroll-snap-align: start;
-  background: #23252b;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  overflow: hidden;
-  transition: border-color var(--transition-fast), transform var(--transition-fast);
+/* 7. Offers Band */
+.offers-band {
+  border-top: 1px solid #f3e5d4;
+  border-bottom: 1px solid #f3e5d4;
 }
 
-.pyt-fav-card:hover,
-.pyt-fav-card.is-highlighted {
-  border-color: var(--color-primary);
-  transform: translateY(-2px);
-}
-
-.pyt-fav-card-media {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-}
-
-.pyt-fav-card-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.pyt-fav-card-grad {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 40%, rgba(16, 20, 28, 0.72) 100%);
-}
-
-.pyt-fav-card-badge {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  background: rgba(16, 20, 28, 0.72);
-  color: #ffffff;
-  font-size: 11px;
-  font-weight: 600;
-  padding: 4px 8px;
-  border-radius: 5px;
-}
-
-.pyt-fav-card-body {
-  padding: 12px 14px;
-}
-
-.pyt-fav-card-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 4px;
-}
-
-.pyt-fav-card-row strong {
-  font-family: var(--font-display);
-  font-size: 15.5px;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-.pyt-fav-card-row span {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--color-primary);
-  white-space: nowrap;
-}
-
-.pyt-fav-card-body small {
-  font-size: 12px;
-  color: #9ca3af;
-}
-
-/* Section 2: Why choose ASAP Holidays? (Mint soft tint band) */
-.pyt-why-section {
-  background: var(--color-trust-mint);
-  border-bottom: 1px solid #e2efd2;
-  padding: 48px 0;
-}
-
-.pyt-why-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-bottom: 24px;
-}
-
-.pyt-why-grid {
+.home-offers-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  gap: 18px;
 }
 
-.pyt-why-card {
+.home-offer-card {
   background: #ffffff;
-  border: 1px solid #dce9ca;
-  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
   padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.pyt-why-head {
+.home-offer-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
+  gap: 8px;
 }
 
-.pyt-why-num {
+.home-offer-discount {
   font-family: var(--font-display);
   font-size: 12.5px;
   font-weight: 800;
   color: var(--color-primary);
 }
 
-.pyt-why-icon {
-  color: var(--color-success);
+.home-offer-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: 6px;
+  background: var(--color-bg-light);
+  color: var(--color-heading);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
 }
 
-.pyt-why-card h3 {
+.home-offer-code:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.home-offer-card h3 {
   font-size: 15.5px;
   font-weight: 700;
-  margin-bottom: 6px;
 }
 
-.pyt-why-card p {
+.home-offer-card p {
   margin: 0;
   font-size: 13px;
   color: var(--color-ink-muted);
   line-height: 1.5;
-}
-
-/* Standard Home Sections */
-.pyt-section {
-  padding: 54px 0;
-  background: #ffffff;
-}
-
-.pyt-section--light {
-  background: var(--color-bg-light);
-}
-
-.pyt-section-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 18px;
-  flex-wrap: wrap;
-  margin-bottom: 24px;
-}
-
-.pyt-section-nav-group {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.pyt-uppercase-heading {
-  font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-secondary);
-}
-
-/* Section 3: Top bookings carousel */
-.pyt-horizontal-track {
-  display: flex;
-  gap: 18px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding-bottom: 6px;
-  scrollbar-width: thin;
-}
-
-.pyt-booking-card {
-  flex: 0 0 288px;
-  scroll-snap-align: start;
-  background: #ffffff;
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: box-shadow var(--transition-fast), border-color var(--transition-fast);
-}
-
-.pyt-booking-card:hover {
-  border-color: var(--color-primary);
-  box-shadow: var(--shadow-card);
-}
-
-.pyt-booking-media {
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-}
-
-.pyt-booking-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.pyt-booking-body {
-  padding: 14px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.pyt-booking-body h3 {
-  font-size: 16.5px;
-  font-weight: 700;
-}
-
-.pyt-booking-sample {
-  margin: 0;
-  font-size: 13px;
-  color: var(--color-ink-muted);
-}
-
-.pyt-booking-price {
-  margin-top: 4px;
-  font-family: var(--font-display);
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--color-secondary);
-}
-
-.pyt-booking-price span {
-  font-weight: 500;
-  font-size: 12px;
-  color: var(--color-ink-subtle);
-}
-
-/* Section 4: Offers for you */
-.pyt-offers-track {
-  display: flex;
-  gap: 18px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding-bottom: 6px;
-  scrollbar-width: thin;
-}
-
-.pyt-offer-card {
-  flex: 0 0 300px;
-  scroll-snap-align: start;
-  background: #ffffff;
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.pyt-offer-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.pyt-offer-badge {
-  font-family: var(--font-display);
-  font-size: 12.5px;
-  font-weight: 800;
-  color: var(--color-primary);
-  background: var(--color-primary-soft);
-  padding: 5px 10px;
-  border-radius: 6px;
-}
-
-.pyt-offer-code-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  border: 1px dashed var(--color-border-strong);
-  background: var(--color-bg-light);
-  color: var(--color-secondary);
-  border-radius: 6px;
-  padding: 5px 9px;
-  font-family: var(--font-display);
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.pyt-offer-code-btn:hover {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
-}
-
-.pyt-offer-card h3 {
-  font-size: 15.5px;
-  font-weight: 700;
-}
-
-.pyt-offer-card p {
-  margin: 0;
-  font-size: 13px;
-  color: var(--color-ink-muted);
   flex: 1;
 }
 
-.pyt-offer-meta {
+.home-offer-meta {
   font-size: 12px;
   color: var(--color-ink-subtle);
   padding-top: 8px;
   border-top: 1px solid var(--color-border);
 }
 
-/* Section 5: Explore as per your vibe */
-.pyt-vibe-pills {
+/* 8. Explore India (Split Editorial Layout) */
+.explore-india-split {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.explore-india-index {
+  list-style: none;
+  margin: 22px 0 26px;
+  padding: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.explore-india-index li a {
   display: flex;
   align-items: center;
-  gap: 10px;
-  overflow-x: auto;
-  padding-bottom: 18px;
-  scrollbar-width: none;
+  justify-content: space-between;
+  padding: 12px 2px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 14px;
+  transition: color var(--transition-fast);
 }
 
-.pyt-vibe-pill {
-  border: 1px solid var(--color-border-strong);
-  background: #ffffff;
-  color: var(--color-secondary);
-  border-radius: 999px;
-  padding: 9px 18px;
+.explore-india-index li a span {
   font-family: var(--font-display);
-  font-size: 13.5px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  flex-shrink: 0;
-  transition: all var(--transition-fast);
+  font-weight: 700;
+  color: var(--color-heading);
 }
 
-.pyt-vibe-pill:hover {
-  border-color: var(--color-primary);
+.explore-india-index li a em {
+  font-style: normal;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.explore-india-index li a:hover span {
   color: var(--color-primary);
 }
 
-.pyt-vibe-pill.is-active {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  color: #ffffff;
+.explore-india-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 220px;
+  gap: 16px;
 }
 
-.pyt-vibe-grid {
+.editorial-dest-card.is-india-lead {
+  grid-row: span 2;
+}
+
+/* 9. Travel Styles */
+.travel-styles-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  gap: 20px;
 }
 
-/* Section 6: Tourism Board Partners */
-.pyt-partners-track {
+.travel-style-card {
   display: flex;
-  gap: 16px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding-bottom: 6px;
-  scrollbar-width: thin;
-}
-
-.pyt-partner-card {
-  flex: 0 0 250px;
-  scroll-snap-align: start;
+  align-items: stretch;
   background: #ffffff;
   border: 1px solid var(--color-border);
-  border-radius: 12px;
-  padding: 18px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.travel-style-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+.travel-style-thumb {
+  width: 132px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.travel-style-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms ease;
+}
+
+.travel-style-card:hover .travel-style-thumb img {
+  transform: scale(1.06);
+}
+
+.travel-style-body {
+  padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
-.pyt-partner-card:hover {
-  border-color: var(--color-primary);
-  box-shadow: var(--shadow-sm);
-}
-
-.pyt-partner-kicker {
-  font-size: 11.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--color-primary);
-}
-
-.pyt-partner-card h3 {
+.travel-style-body h3 {
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 700;
 }
 
-.pyt-partner-card p {
+.travel-style-body p {
   margin: 0;
   font-size: 13px;
   color: var(--color-ink-muted);
+  line-height: 1.45;
   flex: 1;
 }
 
-.pyt-partner-link {
+.travel-style-cta {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  margin-top: 6px;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--color-secondary);
-}
-
-/* Section 7: REAL TRIPS, REAL PEOPLE */
-.pyt-real-trips {
-  background: var(--color-dark-surface);
-  color: #ffffff;
-  padding: 58px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.pyt-real-trips-head {
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.pyt-real-trips-title {
-  color: #ffffff;
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  margin-bottom: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--color-primary);
 }
 
-.pyt-real-trips-head p {
-  margin: 0 auto;
-  font-size: 14.5px;
-  color: #b8bec9;
-  max-width: 56ch;
+/* 11. Luxury Contrast Band */
+.luxury-contrast-band {
+  background: var(--color-dark-surface);
 }
 
-.pyt-stories-grid {
+/* 12. Personalized Holiday Planning Studio */
+.planner-studio-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 44px;
+  align-items: center;
 }
 
-.pyt-story-card {
-  background: #23252b;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  padding: 20px;
+.planner-studio-media {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.planner-studio-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.planner-studio-list {
+  margin: 24px 0 28px;
+  border-top: 1px solid var(--color-border);
+}
+
+.planner-studio-list > div {
   display: flex;
   flex-direction: column;
+  gap: 3px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.planner-studio-list strong {
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--color-heading);
+}
+
+.planner-studio-list span {
+  font-size: 13.5px;
+  color: var(--color-ink-muted);
+}
+
+.planner-studio-actions {
+  display: flex;
+  flex-wrap: wrap;
   gap: 12px;
 }
 
-.pyt-story-rating {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--color-primary);
-  flex-wrap: wrap;
+/* 13. Why Travel With ASAP Holidays */
+.why-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  border-top: 1px solid var(--color-border);
+  padding-top: 28px;
 }
 
-.pyt-story-card blockquote {
+.why-pillar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.why-pillar-num {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.why-pillar-item h3 {
+  font-size: 16.5px;
+  font-weight: 700;
+}
+
+.why-pillar-item p {
   margin: 0;
   font-size: 13.5px;
+  color: var(--color-ink-muted);
   line-height: 1.55;
-  color: #e5e7eb;
+}
+
+/* 14. Customer Travel Stories */
+.stories-editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.story-editorial-card {
+  background: var(--color-bg-light);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.story-editorial-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+}
+
+.story-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.story-trip-name {
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+.story-editorial-card blockquote {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-ink);
   flex: 1;
 }
 
-.pyt-story-footer {
-  padding-top: 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.09);
+.story-author-line {
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
-.pyt-story-footer strong {
-  font-size: 13.5px;
-  color: #ffffff;
+.story-author-line strong {
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--color-heading);
 }
 
-.pyt-story-footer span {
+.story-author-line span {
   font-size: 12px;
-  color: #9ca3af;
+  color: var(--color-ink-muted);
 }
 
-.pyt-real-trips-cta {
-  margin-top: 28px;
+/* 15. Asymmetric Editorial Blogs */
+.blog-editorial-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.blog-lead-card {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
   display: flex;
+  flex-direction: column;
+  transition: box-shadow var(--transition-fast);
+}
+
+.blog-lead-card:hover,
+.blog-row-card:hover {
+  box-shadow: var(--shadow-card);
+}
+
+.blog-lead-media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.blog-lead-media img,
+.blog-row-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms ease;
+}
+
+.blog-lead-card:hover .blog-lead-media img,
+.blog-row-card:hover .blog-row-media img {
+  transform: scale(1.04);
+}
+
+.blog-lead-body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.blog-meta-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.blog-lead-body h3 {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.blog-lead-body p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-ink-muted);
+  line-height: 1.55;
+  flex: 1;
+}
+
+.blog-read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.blog-side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.blog-row-card {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+  flex: 1;
+  transition: box-shadow var(--transition-fast);
+}
+
+.blog-row-media {
+  width: 150px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.blog-row-body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
   justify-content: center;
 }
 
-/* Responsive Breakpoints */
+.blog-row-body h3 {
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.32;
+}
+
+.blog-row-body p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-ink-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 16. Split FAQs */
+.faq-split-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 44px;
+  align-items: start;
+}
+
+.faq-accordion-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.home-faq-item {
+  background: var(--color-bg-light);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.home-faq-item.is-open {
+  background: #ffffff;
+  border-color: var(--color-primary);
+}
+
+.home-faq-trigger {
+  width: 100%;
+  padding: 16px 20px;
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-heading);
+  text-align: left;
+  cursor: pointer;
+}
+
+.home-faq-trigger svg {
+  flex-shrink: 0;
+  transition: transform var(--transition-fast);
+}
+
+.home-faq-item.is-open .home-faq-trigger svg {
+  transform: rotate(180deg);
+  color: var(--color-primary);
+}
+
+.home-faq-answer {
+  margin: 0;
+  padding: 0 20px 18px;
+  font-size: 14px;
+  color: var(--color-ink-muted);
+  line-height: 1.6;
+}
+
+/* Responsive Design */
 @media (max-width: 1120px) {
-  .pyt-why-grid,
-  .pyt-stories-grid {
+  .trust-strip-grid,
+  .home-offers-grid,
+  .why-pillars-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .pyt-vibe-grid {
+  .home-pkg-grid,
+  .travel-styles-grid,
+  .stories-editorial-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
 
-@media (max-width: 900px) {
-  .pyt-favourites-layout {
+  .intl-editorial-mosaic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .explore-india-split,
+  .planner-studio-grid,
+  .blog-editorial-grid,
+  .faq-split-grid {
     grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 640px) {
-  .pyt-hero {
-    min-height: 410px;
-    padding: 36px 0;
+@media (max-width: 768px) {
+  .hero-editorial {
+    min-height: 480px;
+    padding: 34px 0 30px;
   }
 
-  .pyt-why-grid,
-  .pyt-stories-grid,
-  .pyt-vibe-grid {
+  .hero-slide-controls {
+    align-items: flex-start;
+  }
+
+  .trust-strip-grid,
+  .home-offers-grid,
+  .why-pillars-grid,
+  .home-pkg-grid,
+  .travel-styles-grid,
+  .stories-editorial-grid {
     grid-template-columns: 1fr;
   }
 
-  .pyt-fav-card {
-    flex: 0 0 236px;
+  /* Swipeable destination cards on mobile */
+  .intl-editorial-mosaic,
+  .explore-india-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 14px;
+    padding-bottom: 8px;
+    scrollbar-width: none;
   }
 
-  .pyt-booking-card {
-    flex: 0 0 250px;
+  .intl-editorial-mosaic .editorial-dest-card,
+  .explore-india-grid .editorial-dest-card {
+    flex: 0 0 272px;
+    height: 290px;
+    scroll-snap-align: start;
+  }
+
+  .blog-row-card {
+    flex-direction: column;
+  }
+
+  .blog-row-media {
+    width: 100%;
+    aspect-ratio: 16 / 9;
   }
 }

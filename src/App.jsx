@@ -15,6 +15,7 @@ import BookingPage from './pages/BookingPage';
 import ContactPage from './pages/ContactPage';
 import CustomerDashboardPage from './pages/CustomerDashboardPage';
 import CustomizeTripPage from './pages/CustomizeTripPage';
+import DealsPage from './pages/DealsPage';
 import DestinationDetailsPage from './pages/DestinationDetailsPage';
 import DestinationsPage from './pages/DestinationsPage';
 import HomePage from './pages/HomePage';
@@ -22,13 +23,22 @@ import LegalPage from './pages/LegalPage';
 import NotFoundPage from './pages/NotFoundPage';
 import PackageDetailsPage from './pages/PackageDetailsPage';
 import PackageListingPage from './pages/PackageListingPage';
+import SitemapPage from './pages/SitemapPage';
+import VisaServicesPage from './pages/VisaServicesPage';
 import WishlistPage from './pages/WishlistPage';
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.replace('#', ''));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+    }
     window.scrollTo({ top: 0, behavior: 'auto' });
-  }, [pathname]);
+  }, [pathname, hash]);
   return null;
 }
 
@@ -56,6 +66,16 @@ export default function App() {
 
                   <Route path="/packages" element={<PackageListingPage presetCategory="all" />} />
                   <Route
+                    path="/search"
+                    element={
+                      <PackageListingPage
+                        presetCategory="all"
+                        presetTitle="Holiday Search Results"
+                        isSearchPage
+                      />
+                    }
+                  />
+                  <Route
                     path="/honeymoon-packages"
                     element={
                       <PackageListingPage
@@ -74,6 +94,15 @@ export default function App() {
                     }
                   />
                   <Route
+                    path="/group-tours"
+                    element={
+                      <PackageListingPage
+                        presetCategory="Group Tours"
+                        presetTitle="Guided Group Tour Packages"
+                      />
+                    }
+                  />
+                  <Route
                     path="/luxury-packages"
                     element={
                       <PackageListingPage
@@ -82,7 +111,29 @@ export default function App() {
                       />
                     }
                   />
+                  <Route
+                    path="/luxury-holidays"
+                    element={
+                      <PackageListingPage
+                        presetCategory="Luxury"
+                        presetTitle="Luxury Holiday Packages"
+                      />
+                    }
+                  />
+                  <Route
+                    path="/cruise-holidays"
+                    element={
+                      <PackageListingPage
+                        presetCategory="Cruise"
+                        presetTitle="Ocean & Coastal Cruise Holidays"
+                      />
+                    }
+                  />
                   <Route path="/packages/:slug" element={<PackageDetailsPage />} />
+
+                  <Route path="/deals" element={<DealsPage />} />
+                  <Route path="/travel-deals" element={<DealsPage />} />
+                  <Route path="/visa-services" element={<VisaServicesPage />} />
 
                   <Route path="/customize-trip" element={<CustomizeTripPage />} />
                   <Route path="/booking" element={<BookingPage />} />
@@ -97,6 +148,7 @@ export default function App() {
 
                   <Route path="/about" element={<AboutPage />} />
                   <Route path="/about-us" element={<AboutPage />} />
+                  <Route path="/careers" element={<AboutPage />} />
                   <Route path="/contact" element={<ContactPage />} />
                   <Route path="/contact-us" element={<ContactPage />} />
                   <Route path="/blog" element={<BlogListingPage />} />
@@ -104,6 +156,10 @@ export default function App() {
 
                   <Route path="/privacy-policy" element={<LegalPage type="privacy" />} />
                   <Route path="/terms-and-conditions" element={<LegalPage type="terms" />} />
+                  <Route path="/cancellation-policy" element={<LegalPage type="cancellation" />} />
+                  <Route path="/refund-policy" element={<LegalPage type="refund" />} />
+                  <Route path="/cookie-policy" element={<LegalPage type="cookies" />} />
+                  <Route path="/sitemap" element={<SitemapPage />} />
 
                   <Route path="*" element={<NotFoundPage />} />
                 </Routes>

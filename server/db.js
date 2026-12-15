@@ -10,7 +10,7 @@ import {
   SEED_PACKAGES,
 } from './seedData.js';
 
-const CATALOG_VERSION = 3;
+const CATALOG_VERSION = 4;
 
 function createInitialDb() {
   return {
@@ -21,6 +21,7 @@ function createInitialDb() {
     blogs: [...SEED_BLOGS],
     enquiries: [...SEED_ENQUIRIES],
     bookings: [...SEED_BOOKING_REQUESTS],
+    newsletterSubscribers: [],
     users: [],
     adminBootstrapClaimed: false,
   };
@@ -58,6 +59,9 @@ class LocalJsonDatabase {
             blogs: refreshCatalogWithSeeds(parsed.blogs, SEED_BLOGS),
             enquiries: Array.isArray(parsed.enquiries) ? parsed.enquiries : initial.enquiries,
             bookings: Array.isArray(parsed.bookings) ? parsed.bookings : initial.bookings,
+            newsletterSubscribers: Array.isArray(parsed.newsletterSubscribers)
+              ? parsed.newsletterSubscribers
+              : [],
             users: Array.isArray(parsed.users) ? parsed.users : [],
             adminBootstrapClaimed: Boolean(parsed.adminBootstrapClaimed),
           };
@@ -85,6 +89,9 @@ class LocalJsonDatabase {
               : initial.blogs,
           enquiries: Array.isArray(parsed.enquiries) ? parsed.enquiries : initial.enquiries,
           bookings: Array.isArray(parsed.bookings) ? parsed.bookings : initial.bookings,
+          newsletterSubscribers: Array.isArray(parsed.newsletterSubscribers)
+            ? parsed.newsletterSubscribers
+            : [],
           users: Array.isArray(parsed.users) ? parsed.users : [],
           adminBootstrapClaimed: Boolean(parsed.adminBootstrapClaimed),
         };

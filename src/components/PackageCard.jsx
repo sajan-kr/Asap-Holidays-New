@@ -1,5 +1,14 @@
 import { Link } from 'react-router-dom';
-import { Heart, Star, ArrowUpRight } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Building2,
+  Car,
+  Compass,
+  Heart,
+  Sparkles,
+  Star,
+  Utensils,
+} from 'lucide-react';
 import { useWishlist } from '../context/WishlistContext';
 import { formatInr } from '../services/api';
 import SmartImage from './SmartImage';
@@ -42,28 +51,66 @@ export default function PackageCard({ pkg }) {
 
         <p className="package-card-summary">{pkg.shortSummary}</p>
 
-        <div className="package-card-subline">
-          <span>{pkg.hotelCategory} Stay</span>
-          <span aria-hidden="true">·</span>
-          <span className="package-card-rating">
-            <Star size={13} fill="currentColor" aria-hidden="true" />
-            {pkg.rating} ({pkg.reviewCount} sample reviews)
+        <div className="package-card-features" aria-label="Package highlights">
+          <span className="package-card-feature">
+            <Building2 size={13} aria-hidden="true" />
+            <span>{pkg.hotelCategory}</span>
+          </span>
+          <span className="package-card-feature">
+            <Utensils size={13} aria-hidden="true" />
+            <span>{pkg.mealsIncluded ? 'Meals' : 'Breakfast'}</span>
+          </span>
+          <span className="package-card-feature">
+            <Car size={13} aria-hidden="true" />
+            <span>Transfers</span>
+          </span>
+          <span className="package-card-feature">
+            <Compass size={13} aria-hidden="true" />
+            <span>{pkg.sightseeingIncluded ? 'Sightseeing' : 'Leisure'}</span>
           </span>
         </div>
 
+        <div className="package-card-subline">
+          <span className="package-card-rating">
+            <Star size={13} fill="currentColor" aria-hidden="true" />
+            <span className="tabular-nums">{pkg.rating}</span>
+            <small>({pkg.reviewCount} sample reviews)</small>
+          </span>
+          {pkg.discountPercent > 0 && (
+            <span className="package-card-discount tabular-nums">Save {pkg.discountPercent}%</span>
+          )}
+        </div>
+
         <div className="package-card-footer">
-          <div>
-            <div className="package-card-price-label">Sample starting fare</div>
+          <div className="package-card-pricing">
+            <div className="package-card-price-label">
+              Sample from
+              {pkg.originalPriceInr > pkg.samplePriceInr && (
+                <span className="package-card-strike tabular-nums">
+                  {formatInr(pkg.originalPriceInr)}
+                </span>
+              )}
+            </div>
             <div className="package-card-price tabular-nums">
               {formatInr(pkg.samplePriceInr)}
               <span> / person</span>
             </div>
           </div>
 
-          <Link to={`/packages/${pkg.slug}`} className="package-card-cta">
-            View Trip
-            <ArrowUpRight size={15} />
-          </Link>
+          <div className="package-card-actions">
+            <Link
+              to={`/customize-trip?destination=${encodeURIComponent(pkg.destinationName)}&nights=${pkg.nights}&hotel=${encodeURIComponent(pkg.hotelCategory)}`}
+              className="package-card-customize"
+              aria-label={`Customize ${pkg.title}`}
+            >
+              <Sparkles size={13} aria-hidden="true" />
+              Customize
+            </Link>
+            <Link to={`/packages/${pkg.slug}`} className="package-card-cta">
+              View Package
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </div>
     </article>

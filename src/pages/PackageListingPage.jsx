@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { SlidersHorizontal, X, Search } from 'lucide-react';
+import { Search, SlidersHorizontal, X } from 'lucide-react';
 import PackageCard from '../components/PackageCard';
 import { EmptyState, ErrorState, LoadingGrid } from '../components/StateMessage';
 import { useTravelData } from '../context/TravelDataContext';
@@ -11,7 +11,7 @@ import { formatInr } from '../services/api';
 import './PackageListingPage.css';
 
 const PAGE_SIZE = 9;
-const FILTER_STORAGE_KEY = 'asap_pkg_filters_v1';
+const FILTER_STORAGE_KEY = 'asap_pkg_filters_v2';
 
 function readStoredFilters() {
   try {
@@ -22,7 +22,11 @@ function readStoredFilters() {
   }
 }
 
-export default function PackageListingPage({ presetCategory = 'all', presetTitle = '' }) {
+export default function PackageListingPage({
+  presetCategory = 'all',
+  presetTitle = '',
+  isSearchPage = false,
+}) {
   const [searchParams, setSearchParams] = useSearchParams();
   const { packages, loading, error, refreshCatalog } = useTravelData();
 
@@ -34,6 +38,9 @@ export default function PackageListingPage({ presetCategory = 'all', presetTitle
     searchParams.has('duration') ||
     searchParams.has('hotel') ||
     searchParams.has('maxBudget') ||
+    searchParams.has('minRating') ||
+    searchParams.has('flights') ||
+    searchParams.has('meals') ||
     searchParams.has('sort') ||
     searchParams.has('page');
 
@@ -45,20 +52,35 @@ export default function PackageListingPage({ presetCategory = 'all', presetTitle
       : searchParams.get('category') || (hasUrlFilters ? 'all' : stored.category || 'all');
   const initialDuration = searchParams.get('duration') ?? (hasUrlFilters ? 'all' : stored.duration || 'all');
   const initialHotel = searchParams.get('hotel') ?? (hasUrlFilters ? 'all' : stored.hotel || 'all');
-  const initialMaxBudget = Number(searchParams.get('maxBudget')) || (hasUrlFilters ? 275000 : Number(stored.maxBudget) || 275000);
+  const initialMaxBudget =
+    Number(searchParams.get('maxBudget')) || (hasUrlFilters ? 275000 : Number(stored.maxBudget) || 275000);
+  const initialMinRating =
+    Number(searchParams.get('minRating')) || (hasUrlFilters ? 0 : Number(stored.minRating) || 0);
+  const initialFlightsOnly = searchParams.get('flights') === 'true' || (!hasUrlFilters && Boolean(stored.flightsOnly));
+  const initialMealsOnly = searchParams.get('meals') === 'true' || (!hasUrlFilters && Boolean(stored.mealsOnly));
+  const initialSightseeingOnly =
+    searchParams.get('sightseeing') === 'true' || (!hasUrlFilters && Boolean(stored.sightseeingOnly));
   const initialSort = searchParams.get('sort') ?? (hasUrlFilters ? 'popularity' : stored.sort || 'popularity');
   const initialPage = Math.max(1, Number(searchParams.get('page')) || 1);
 
   const [query, setQuery] = useState(initialQuery);
   const debouncedQuery = useDebounce(query, 180);
-  const [tripScope, setTripScope] = useState(initialScope); // all | international | domestic
+  const [tripScope, setTripScope] = useState(initialScope);
   const [category, setCategory] = useState(initialCategory);
-  const [durationFilter, setDurationFilter] = useState(initialDuration); // all | short | medium | long
+  const [durationFilter, setDurationFilter] = useState(initialDuration);
   const [hotelFilter, setHotelFilter] = useState(initialHotel);
   const [maxBudget, setMaxBudget] = useState(initialMaxBudget);
-  const [sortBy, setSortBy] = useState(initialSort); // popularity | price-asc | price-desc | duration-asc
+  const [minRating, setMinRating] = useState(initialMinRating);
+  const [flightsOnly, setFlightsOnly] = useState(initialFlightsOnly);
+  const [mealsOnly, setMealsOnly] = useState(initialMealsOnly);
+  const [sightseeingOnly, setSightseeingOnly] = useState(initialSightseeingOnly);
+  const [sortBy, setSortBy] = useState(initialSort);
   const [currentPage, setCurrentPage] = useState(initialPage);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+
+  const searchFrom = searchParams.get('from') || '';
+  const searchDate = searchParams.get('date') || '';
+  const searchAdults = searchParams.get('adults') || '';
 
   useScrollLock(mobileDrawerOpen);
 
@@ -85,6 +107,10 @@ export default function PackageListingPage({ presetCategory = 'all', presetTitle
           duration: durationFilter,
           hotel: hotelFilter,
           maxBudget,
+          minRating,
+          flightsOnly,
+          mealsOnly,
+          sightseeingOnly,
           sort: sortBy,
         })
       );
@@ -99,8 +125,15 @@ export default function PackageListingPage({ presetCategory = 'all', presetTitle
     if (durationFilter !== 'all') next.set('duration', durationFilter);
     if (hotelFilter !== 'all') next.set('hotel', hotelFilter);
     if (maxBudget !== 275000) next.set('maxBudget', String(maxBudget));
+    if (minRating > 0) next.set('minRating', String(minRating));
+    if (flightsOnly) next.set('flights', 'true');
+    if (mealsOnly) next.set('meals', 'true');
+    if (sightseeingOnly) next.set('sightseeing', 'true');
     if (sortBy !== 'popularity') next.set('sort', sortBy);
     if (currentPage > 1) next.set('page', String(currentPage));
+    if (searchFrom) next.set('from', searchFrom);
+    if (searchDate) next.set('date', searchDate);
+    if (searchAdults) next.set('adults', searchAdults);
 
     if (next.toString() !== searchParams.toString()) {
       setSearchParams(next, { replace: true });
@@ -113,17 +146,26 @@ export default function PackageListingPage({ presetCategory = 'all', presetTitle
     durationFilter,
     hotelFilter,
     maxBudget,
+    minRating,
+    flightsOnly,
+    mealsOnly,
+    sightseeingOnly,
     sortBy,
     currentPage,
+    searchFrom,
+    searchDate,
+    searchAdults,
     searchParams,
     setSearchParams,
   ]);
 
-  const pageHeading = presetTitle || (category !== 'all' ? `${category} Holiday Packages` : 'All Holiday Packages');
+  const pageHeading = isSearchPage
+    ? 'Holiday Search Results'
+    : presetTitle || (category !== 'all' ? `${category} Holiday Packages` : 'All Holiday Packages');
 
   useSeo({
     title: `${pageHeading} | ASAP Holidays`,
-    description: `Filter ${packages.length}+ curated holiday packages by destination, budget, duration, and hotel category on ASAP Holidays.`,
+    description: `Filter ${packages.length}+ curated holiday packages by destination, budget, duration, ratings, and inclusions on ASAP Holidays.`,
   });
 
   const filteredPackages = useMemo(() => {
@@ -133,6 +175,10 @@ export default function PackageListingPage({ presetCategory = 'all', presetTitle
       if (category !== 'all' && pkg.category.toLowerCase() !== category.toLowerCase()) return false;
       if (hotelFilter !== 'all' && pkg.hotelCategory !== hotelFilter) return false;
       if (pkg.samplePriceInr > maxBudget) return false;
+      if (minRating > 0 && (pkg.rating || 0) < minRating) return false;
+      if (flightsOnly && !pkg.flightsIncluded) return false;
+      if (mealsOnly && !pkg.mealsIncluded) return false;
+      if (sightseeingOnly && !pkg.sightseeingIncluded) return false;
       if (durationFilter === 'short' && pkg.nights > 5) return false;
       if (durationFilter === 'medium' && (pkg.nights < 6 || pkg.nights > 7)) return false;
       if (durationFilter === 'long' && pkg.nights < 8) return false;
@@ -150,10 +196,24 @@ export default function PackageListingPage({ presetCategory = 'all', presetTitle
     return [...list].sort((a, b) => {
       if (sortBy === 'price-asc') return a.samplePriceInr - b.samplePriceInr;
       if (sortBy === 'price-desc') return b.samplePriceInr - a.samplePriceInr;
+      if (sortBy === 'rating-desc') return (b.rating || 0) - (a.rating || 0);
       if (sortBy === 'duration-asc') return a.nights - b.nights;
       return b.popularityScore - a.popularityScore;
     });
-  }, [packages, debouncedQuery, tripScope, category, hotelFilter, maxBudget, durationFilter, sortBy]);
+  }, [
+    packages,
+    debouncedQuery,
+    tripScope,
+    category,
+    hotelFilter,
+    maxBudget,
+    minRating,
+    flightsOnly,
+    mealsOnly,
+    sightseeingOnly,
+    durationFilter,
+    sortBy,
+  ]);
 
   const totalPages = Math.max(1, Math.ceil(filteredPackages.length / PAGE_SIZE));
   const safePage = Math.min(currentPage, totalPages);
@@ -166,6 +226,10 @@ export default function PackageListingPage({ presetCategory = 'all', presetTitle
     setDurationFilter('all');
     setHotelFilter('all');
     setMaxBudget(275000);
+    setMinRating(0);
+    setFlightsOnly(false);
+    setMealsOnly(false);
+    setSightseeingOnly(false);
     setSortBy('popularity');
     setCurrentPage(1);
     try {
@@ -278,7 +342,7 @@ export default function PackageListingPage({ presetCategory = 'all', presetTitle
       <div className="pkg-filter-block">
         <div className="pkg-filter-label">Travel Category</div>
         <div className="pkg-filter-options">
-          {['all', 'Honeymoon', 'Family', 'Luxury', 'Adventure', 'Cultural'].map((cat) => (
+          {['all', 'Honeymoon', 'Family', 'Luxury', 'Group Tours', 'Cruise', 'Adventure', 'Cultural'].map((cat) => (
             <button
               key={cat}
               type="button"
@@ -297,7 +361,7 @@ export default function PackageListingPage({ presetCategory = 'all', presetTitle
       <div className="pkg-filter-block">
         <div className="pkg-filter-label">Hotel Category</div>
         <div className="pkg-filter-options">
-          {['all', '4 Star', '5 Star', 'Boutique Resort'].map((tier) => (
+          {['all', '3 Star', '4 Star', '5 Star', 'Boutique Resort'].map((tier) => (
             <button
               key={tier}
               type="button"
@@ -310,6 +374,68 @@ export default function PackageListingPage({ presetCategory = 'all', presetTitle
               {tier === 'all' ? 'Any Stay Tier' : tier}
             </button>
           ))}
+        </div>
+      </div>
+
+      <div className="pkg-filter-block">
+        <div className="pkg-filter-label">Customer Rating</div>
+        <div className="pkg-filter-options">
+          {[
+            { val: 0, label: 'All Ratings' },
+            { val: 4.8, label: '4.8+ Stars' },
+            { val: 4.9, label: '4.9+ Top Rated' },
+          ].map((opt) => (
+            <button
+              key={opt.val}
+              type="button"
+              className={`pkg-filter-btn ${minRating === opt.val ? 'is-active' : ''}`}
+              onClick={() => {
+                setMinRating(opt.val);
+                setCurrentPage(1);
+              }}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="pkg-filter-block">
+        <div className="pkg-filter-label">Inclusions</div>
+        <div className="pkg-filter-checks">
+          <label className="pkg-check-row">
+            <input
+              type="checkbox"
+              checked={flightsOnly}
+              onChange={(e) => {
+                setFlightsOnly(e.target.checked);
+                setCurrentPage(1);
+              }}
+            />
+            <span>Flights Included in Sample</span>
+          </label>
+          <label className="pkg-check-row">
+            <input
+              type="checkbox"
+              checked={mealsOnly}
+              onChange={(e) => {
+                setMealsOnly(e.target.checked);
+                setCurrentPage(1);
+              }}
+            />
+            <span>Meals Included</span>
+          </label>
+          <label className="pkg-check-row">
+            <input
+              type="checkbox"
+              checked={sightseeingOnly}
+              onChange={(e) => {
+                setSightseeingOnly(e.target.checked);
+                setCurrentPage(1);
+              }}
+            />
+            <span>Sightseeing Included</span>
+          </label>
         </div>
       </div>
     </div>
@@ -328,6 +454,13 @@ export default function PackageListingPage({ presetCategory = 'all', presetTitle
           <p>
             Sample starting fares per person. Compare day-wise routes, save favorites to your wishlist, or customize any trip to your dates.
           </p>
+          {(searchFrom || searchDate || searchAdults) && (
+            <div className="pkg-search-summary">
+              {searchFrom && <span>Departing: {searchFrom}</span>}
+              {searchDate && <span>Date: {searchDate}</span>}
+              {searchAdults && <span>{searchAdults} Adult(s)</span>}
+            </div>
+          )}
         </div>
       </section>
 
@@ -364,10 +497,11 @@ export default function PackageListingPage({ presetCategory = 'all', presetTitle
                     }}
                     aria-label="Sort holiday packages"
                   >
-                    <option value="popularity">Popularity</option>
+                    <option value="popularity">Recommended</option>
                     <option value="price-asc">Price: Low to High</option>
                     <option value="price-desc">Price: High to Low</option>
-                    <option value="duration-asc">Shortest Duration</option>
+                    <option value="rating-desc">Top Rated</option>
+                    <option value="duration-asc">Duration: Shortest</option>
                   </select>
                 </label>
               </div>

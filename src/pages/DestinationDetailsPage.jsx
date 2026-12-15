@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Calendar, Check, FileText, Globe, Sparkles } from 'lucide-react';
+import { Calendar, Check, ChevronDown, Compass, FileText, Globe, Sparkles } from 'lucide-react';
 import EnquiryForm from '../components/EnquiryForm';
 import PackageCard from '../components/PackageCard';
 import SmartImage from '../components/SmartImage';
@@ -15,6 +15,7 @@ export default function DestinationDetailsPage() {
   const [packages, setPackages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [openFaq, setOpenFaq] = useState(0);
 
   useSeo({
     title: destination
@@ -22,7 +23,7 @@ export default function DestinationDetailsPage() {
       : 'Destination Details | ASAP Holidays',
     description: destination
       ? destination.tagline
-      : 'Explore curated itineraries, best travel months, and visa requirements.',
+      : 'Explore curated itineraries, best travel months, attractions, tips, and visa requirements.',
   });
 
   useEffect(() => {
@@ -35,6 +36,7 @@ export default function DestinationDetailsPage() {
         if (!active) return;
         setDestination(data.destination);
         setPackages(data.packages || []);
+        setOpenFaq(0);
       } catch (err) {
         if (!active) return;
         setError(err.message || 'Destination could not be loaded.');
@@ -63,6 +65,10 @@ export default function DestinationDetailsPage() {
       </div>
     );
   }
+
+  const attractions = destination.attractions?.length ? destination.attractions : destination.highlights;
+  const travelTips = destination.travelTips || [];
+  const faqs = destination.faqs || [];
 
   return (
     <div className="dest-details-page">
@@ -134,15 +140,30 @@ export default function DestinationDetailsPage() {
           <div>
             <h2 className="asap-section-title">Why Visit {destination.name}</h2>
             <p className="dest-overview-desc">{destination.description}</p>
-            <h3 className="dest-highlights-heading">Top Experiences Included Across Plans</h3>
+
+            <h3 className="dest-highlights-heading">Top Attractions &amp; Experiences</h3>
             <ul className="dest-highlights-list">
-              {destination.highlights.map((item) => (
+              {attractions.map((item) => (
                 <li key={item}>
                   <Check size={16} />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
+
+            {travelTips.length > 0 && (
+              <div className="dest-tips-wrap">
+                <h3 className="dest-highlights-heading">Practical Travel Tips</h3>
+                <ul className="dest-tips-list">
+                  {travelTips.map((tip) => (
+                    <li key={tip}>
+                      <Compass size={15} />
+                      <span>{tip}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
 
           <div className="dest-enquiry-card">
@@ -171,7 +192,7 @@ export default function DestinationDetailsPage() {
           {packages.length === 0 ? (
             <EmptyState
               title={`Custom ${destination.name} trips available`}
-              description="Use our 10-step trip planner to build a fresh itinerary for this destination."
+              description="Use our 9-step trip planner to build a fresh itinerary for this destination."
             />
           ) : (
             <div className="dest-packages-grid">
@@ -182,6 +203,33 @@ export default function DestinationDetailsPage() {
           )}
         </div>
       </section>
+
+      {faqs.length > 0 && (
+        <section className="asap-section">
+          <div className="asap-container dest-faq-wrap">
+            <h2 className="asap-section-title">{destination.name} Travel FAQs</h2>
+            <div className="dest-faq-list">
+              {faqs.map((item, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div key={item.q} className={`dest-faq-item ${isOpen ? 'is-open' : ''}`}>
+                    <button
+                      type="button"
+                      className="dest-faq-trigger"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                    >
+                      <span>{item.q}</span>
+                      <ChevronDown size={17} />
+                    </button>
+                    {isOpen && <p className="dest-faq-answer">{item.a}</p>}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

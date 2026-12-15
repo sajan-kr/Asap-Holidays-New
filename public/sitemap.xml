@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/</loc><priority>1.0</priority></url>
+  <url><loc>/destinations</loc><priority>0.9</priority></url>
+  <url><loc>/international-holidays</loc><priority>0.9</priority></url>
+  <url><loc>/domestic-holidays</loc><priority>0.9</priority></url>
+  <url><loc>/packages</loc><priority>0.9</priority></url>
+  <url><loc>/honeymoon-packages</loc><priority>0.8</priority></url>
+  <url><loc>/family-packages</loc><priority>0.8</priority></url>
+  <url><loc>/group-tours</loc><priority>0.8</priority></url>
+  <url><loc>/luxury-packages</loc><priority>0.8</priority></url>
+  <url><loc>/cruise-holidays</loc><priority>0.8</priority></url>
+  <url><loc>/deals</loc><priority>0.8</priority></url>
+  <url><loc>/visa-services</loc><priority>0.7</priority></url>
+  <url><loc>/customize-trip</loc><priority>0.9</priority></url>
+  <url><loc>/search</loc><priority>0.7</priority></url>
+  <url><loc>/blog</loc><priority>0.8</priority></url>
+  <url><loc>/about-us</loc><priority>0.6</priority></url>
+  <url><loc>/contact-us</loc><priority>0.7</priority></url>
+  <url><loc>/destinations/maldives</loc><priority>0.8</priority></url>
+  <url><loc>/destinations/bali</loc><priority>0.8</priority></url>
+  <url><loc>/destinations/dubai</loc><priority>0.8</priority></url>
+  <url><loc>/destinations/switzerland</loc><priority>0.8</priority></url>
+  <url><loc>/destinations/thailand</loc><priority>0.8</priority></url>
+  <url><loc>/destinations/kashmir</loc><priority>0.8</priority></url>
+  <url><loc>/destinations/kerala</loc><priority>0.8</priority></url>
+  <url><loc>/packages/maldives-luxury</loc><priority>0.8</priority></url>
+</urlset>

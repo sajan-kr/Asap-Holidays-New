@@ -1,10 +1,13 @@
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Compass,
+  FileCheck2,
+  Headphones,
   ShieldCheck,
   Sparkles,
   Star,
@@ -17,343 +20,322 @@ import { ErrorState, LoadingGrid } from '../components/StateMessage';
 import { useToast } from '../context/ToastContext';
 import { useTravelData } from '../context/TravelDataContext';
 import {
+  HOMEPAGE_FAQS,
   SAMPLE_TESTIMONIALS,
-  TOURISM_BOARD_PARTNERS,
+  TRUST_HIGHLIGHTS,
   WHY_CHOOSE_POINTS,
 } from '../data/staticContent';
 import { useSeo } from '../hooks/useSeo';
 import { formatInr } from '../services/api';
 import './HomePage.css';
 
-const VIBE_FILTERS = [
-  { id: 'all', label: 'All Vibes' },
+const HERO_SLIDES = [
+  {
+    id: 'slide-maldives',
+    src: '/src/assets/images/hero_maldives_lagoon_1797352475012.jpg',
+    alt: 'Overwater turquoise lagoon villas in Maldives',
+    caption: 'Maldives · Overwater Lagoons',
+    slug: 'maldives',
+  },
+  {
+    id: 'slide-swiss',
+    src: '/src/assets/images/dest_swiss_alps_1797352475388.jpg',
+    alt: 'Alpine train winding through Swiss valleys',
+    caption: 'Switzerland · Scenic Rail Journeys',
+    slug: 'switzerland',
+  },
+  {
+    id: 'slide-santorini',
+    src: '/src/assets/images/dest_santorini_sunset_1797352475397.jpg',
+    alt: 'Caldera sunset terraces overlooking the Aegean Sea in Santorini',
+    caption: 'Greece · Aegean Caldera Escapes',
+    slug: 'greece',
+  },
+];
+
+const PACKAGE_TABS = [
+  { id: 'all', label: 'Bestselling' },
   { id: 'Honeymoon', label: 'Honeymoon' },
   { id: 'Family', label: 'Family' },
-  { id: 'Adventure', label: 'Adventure' },
-  { id: 'Cultural', label: 'Culture' },
+  { id: 'Group Tours', label: 'Group Tours' },
   { id: 'Luxury', label: 'Luxury' },
-  { id: 'domestic', label: 'India Escapes' },
+  { id: 'Cruise', label: 'Cruises' },
 ];
+
+const TRAVEL_STYLES = [
+  {
+    title: 'Honeymoon & Romance',
+    summary: 'Overwater pool villas, sunset dinners, and unhurried private island pacing.',
+    to: '/honeymoon-packages',
+    image: '/src/assets/images/hero_maldives_lagoon_1797352475012.jpg',
+  },
+  {
+    title: 'Family Vacations',
+    summary: 'Multi-generational comfort, central stays, and pre-booked attraction passes.',
+    to: '/family-packages',
+    image: '/src/assets/images/dest_dubai_desert_1797352476527.jpg',
+  },
+  {
+    title: 'Guided Group Tours',
+    summary: 'Fixed-departure circuits with veteran tour directors and luxury coaches.',
+    to: '/group-tours',
+    image: '/src/assets/images/dest_europe_paris_1797356484431.jpg',
+  },
+  {
+    title: 'Luxury Experiences',
+    summary: '5-star heritage palaces, boutique chalets, and chauffeur-driven city hops.',
+    to: '/luxury-holidays',
+    image: '/src/assets/images/dest_santorini_sunset_1797352475397.jpg',
+  },
+  {
+    title: 'Ocean & Coastal Cruises',
+    summary: 'Balcony ocean staterooms with full-board dining and curated port shore days.',
+    to: '/cruise-holidays',
+    image: '/src/assets/images/dest_thailand_bay_1797356483328.jpg',
+  },
+  {
+    title: 'Adventure & Culture',
+    summary: 'Alpine passes, coral snorkelling, ancient temples, and culinary trails.',
+    to: '/packages?category=Adventure',
+    image: '/src/assets/images/dest_japan_kyoto_1797356483332.jpg',
+  },
+];
+
+const TRUST_ICONS = [Compass, ShieldCheck, FileCheck2, Headphones];
 
 export default function HomePage() {
   const { showToast } = useToast();
-  const { destinations, packages, offers, loading, error, refreshCatalog } = useTravelData();
+  const { destinations, packages, offers, blogs, loading, error, refreshCatalog } = useTravelData();
 
   useSeo({
-    title: 'ASAP Holidays – Tailor-Made International & Domestic Travel Packages',
+    title: 'ASAP Holidays – Your Dream Holiday. Beautifully Planned.',
     description:
-      'Plan tailor-made international and domestic holidays with ASAP Holidays. Explore Maldives, Bali, Switzerland, Greece, Dubai, and Kashmir packages.',
+      'Discover extraordinary destinations, personalized itineraries, transparent sample fares, and dedicated travel assistance with ASAP Holidays.',
   });
 
-  const [activeVibe, setActiveVibe] = useState('all');
-  const [activeQuickSlug, setActiveQuickSlug] = useState('maldives');
+  const [heroIndex, setHeroIndex] = useState(0);
+  const [activeTab, setActiveTab] = useState('all');
+  const [openFaqIdx, setOpenFaqIdx] = useState(0);
 
-  const favTrackRef = useRef(null);
-  const topBookingsRef = useRef(null);
-  const offersTrackRef = useRef(null);
-  const partnersTrackRef = useRef(null);
-
-  const scrollTrack = (ref, dir) => {
-    if (!ref.current) return;
-    const step = Math.max(280, Math.round(ref.current.clientWidth * 0.72));
-    ref.current.scrollBy({ left: dir * step, behavior: 'smooth' });
-  };
-
-  const favouriteDestinations = useMemo(() => {
-    const sorted = [...destinations].sort((a, b) => (b.trendingScore || 0) - (a.trendingScore || 0));
-    return sorted.slice(0, 10);
+  const intlEditorial = useMemo(() => {
+    return destinations
+      .filter((d) => d.type === 'international')
+      .sort((a, b) => (b.trendingScore || 0) - (a.trendingScore || 0))
+      .slice(0, 6);
   }, [destinations]);
 
-  const topBookingDestinations = useMemo(() => {
-    return destinations.filter((d) => Boolean(d.sampleRecentBookingsLabel)).slice(0, 8);
+  const domesticEditorial = useMemo(() => {
+    return destinations
+      .filter((d) => d.type === 'domestic')
+      .sort((a, b) => (b.trendingScore || 0) - (a.trendingScore || 0))
+      .slice(0, 5);
   }, [destinations]);
 
-  const vibePackages = useMemo(() => {
-    if (activeVibe === 'all') return packages.slice(0, 6);
-    if (activeVibe === 'domestic') return packages.filter((p) => p.type === 'domestic').slice(0, 6);
-    return packages.filter((p) => p.category === activeVibe).slice(0, 6);
-  }, [packages, activeVibe]);
+  const featuredPackages = useMemo(() => {
+    const list =
+      activeTab === 'all'
+        ? [...packages].sort((a, b) => (b.popularityScore || 0) - (a.popularityScore || 0))
+        : packages.filter((p) => p.category === activeTab);
+    return list.slice(0, 6);
+  }, [packages, activeTab]);
+
+  const honeymoonPackages = useMemo(
+    () => packages.filter((p) => p.category === 'Honeymoon').slice(0, 3),
+    [packages]
+  );
+
+  const luxuryPackages = useMemo(
+    () => packages.filter((p) => p.category === 'Luxury').slice(0, 3),
+    [packages]
+  );
+
+  const leadBlog = blogs[0] || null;
+  const secondaryBlogs = blogs.slice(1, 4);
 
   const copyOfferCode = (code) => {
     if (navigator.clipboard) {
       navigator.clipboard.writeText(code).catch(() => {});
     }
-    showToast(`Offer code ${code} copied for your quote request.`, 'success');
+    showToast(`Promo code ${code} copied for your holiday quote.`, 'success');
+  };
+
+  const currentSlide = HERO_SLIDES[heroIndex] || HERO_SLIDES[0];
+
+  const handleSlideStep = (delta) => {
+    setHeroIndex((prev) => (prev + delta + HERO_SLIDES.length) % HERO_SLIDES.length);
   };
 
   return (
     <div className="home-page">
-      {/* Hero Section: Centered headline + script accent + 54px rounded search bar */}
-      <section className="pyt-hero">
-        <div className="pyt-hero-media">
-          <SmartImage
-            src="/src/assets/images/hero_maldives_lagoon_1797352475012.jpg"
-            alt="Overwater lagoon villas at sunset with ASAP Holidays"
-            priority
-          />
-          <div className="pyt-hero-scrim" aria-hidden="true" />
+      {/* 2 & 3. Immersive Hero Section + Floating Search Panel */}
+      <section className="hero-editorial">
+        <div className="hero-media-frame">
+          <SmartImage src={currentSlide.src} alt={currentSlide.alt} priority />
+          <div className="hero-contrast-scrim" aria-hidden="true" />
         </div>
 
-        <div className="asap-container pyt-hero-inner">
-          <h1 className="pyt-hero-title">
-            Tailor-made holidays{' '}
-            <span className="pyt-hero-script">Planned by humans</span>
-          </h1>
-          <p className="pyt-hero-sub">
-            100% customisable international &amp; domestic itineraries verified before you pay.
-          </p>
-
-          <div className="pyt-hero-search-wrap">
-            <DestinationSearch variant="hero" placeholder="Search destinations, cities or themes..." />
-          </div>
-
-          <div className="pyt-hero-actions">
-            <Link to="/customize-trip" className="pyt-hero-plan-link">
-              <Sparkles size={15} />
-              Start planning a custom trip
-              <ArrowRight size={14} />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 1: Explore the world's favourites (Dark left chip column + horizontal 16:9 carousel) */}
-      <section className="pyt-favourites">
-        <div className="asap-container pyt-favourites-layout">
-          <div className="pyt-favourites-sidebar">
-            <span className="pyt-section-eyebrow">Curated Destinations</span>
-            <h2>Explore the world&apos;s favourites</h2>
-            <p>
-              Pick a trending escape to inspect visa rules, ideal durations, and sample fares.
-            </p>
-
-            <div className="pyt-fav-chips">
-              {favouriteDestinations.slice(0, 8).map((dest) => (
-                <Link
-                  key={dest.id}
-                  to={`/destinations/${dest.slug}`}
-                  className={`pyt-fav-chip ${activeQuickSlug === dest.slug ? 'is-active' : ''}`}
-                  onMouseEnter={() => setActiveQuickSlug(dest.slug)}
-                >
-                  {dest.name.toUpperCase()}
-                </Link>
-              ))}
-            </div>
-
-            <Link to="/destinations" className="pyt-fav-all-link">
-              Explore all {destinations.length} destinations
-              <ArrowRight size={15} />
-            </Link>
-          </div>
-
-          <div className="pyt-carousel-shell">
-            <div className="pyt-carousel-controls-top">
-              <button
-                type="button"
-                className="pyt-arrow-btn pyt-arrow-btn--dark"
-                aria-label="Scroll favourite destinations left"
-                onClick={() => scrollTrack(favTrackRef, -1)}
-              >
-                <ChevronLeft size={18} />
-              </button>
-              <button
-                type="button"
-                className="pyt-arrow-btn pyt-arrow-btn--dark"
-                aria-label="Scroll favourite destinations right"
-                onClick={() => scrollTrack(favTrackRef, 1)}
-              >
-                <ChevronRight size={18} />
-              </button>
-            </div>
-
-            <div className="pyt-fav-track" ref={favTrackRef}>
-              {favouriteDestinations.map((dest) => (
-                <Link
-                  key={dest.id}
-                  to={`/destinations/${dest.slug}`}
-                  className={`pyt-fav-card ${activeQuickSlug === dest.slug ? 'is-highlighted' : ''}`}
-                >
-                  <div className="pyt-fav-card-media">
-                    <SmartImage src={dest.image} alt={`${dest.name} holiday destination`} />
-                    <div className="pyt-fav-card-grad" aria-hidden="true" />
-                    <span className="pyt-fav-card-badge">
-                      {dest.type === 'domestic' ? 'India' : dest.region}
-                    </span>
-                  </div>
-                  <div className="pyt-fav-card-body">
-                    <div className="pyt-fav-card-row">
-                      <strong>{dest.name}</strong>
-                      <span className="tabular-nums">From {formatInr(dest.startingPriceInr)}</span>
-                    </div>
-                    <small>{dest.idealDuration} · {dest.bestTime}</small>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 2: Why choose ASAP Holidays? (Soft mint tint proof pillars) */}
-      <section className="pyt-why-section">
-        <div className="asap-container">
-          <div className="pyt-why-header">
-            <div>
-              <span className="asap-section-kicker">The ASAP Advantage</span>
-              <h2 className="asap-section-title">Why choose ASAP Holidays?</h2>
-            </div>
-            <Link to="/about" className="asap-link-arrow">
-              How our planning works
-              <ArrowRight size={15} />
-            </Link>
-          </div>
-
-          <div className="pyt-why-grid">
-            {WHY_CHOOSE_POINTS.map((point) => (
-              <div key={point.number} className="pyt-why-card">
-                <div className="pyt-why-head">
-                  <span className="pyt-why-num tabular-nums">{point.number}</span>
-                  <ShieldCheck size={17} className="pyt-why-icon" aria-hidden="true" />
-                </div>
-                <h3>{point.title}</h3>
-                <p>{point.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Section 3: Top bookings (Horizontal carousel with sample recent booking counts) */}
-      <section className="pyt-section">
-        <div className="asap-container">
-          <div className="pyt-section-header">
-            <div>
-              <h2 className="asap-section-title">Top bookings</h2>
-              <p className="asap-section-subtitle">
-                Sample ASAP Holidays booking activity from the last 30 days
+        <div className="asap-container hero-content-wrap">
+          <div className="hero-top-grid">
+            <div className="hero-copy-block">
+              <div className="hero-kicker">Tailor-Made International &amp; India Holidays</div>
+              <h1>Your Dream Holiday. Beautifully Planned.</h1>
+              <p>
+                Discover extraordinary destinations, personalized itineraries and unforgettable
+                experiences with ASAP Holidays.
               </p>
-            </div>
-            <div className="pyt-section-nav-group">
-              <button
-                type="button"
-                className="pyt-arrow-btn"
-                aria-label="Scroll top bookings left"
-                onClick={() => scrollTrack(topBookingsRef, -1)}
-              >
-                <ChevronLeft size={18} />
-              </button>
-              <button
-                type="button"
-                className="pyt-arrow-btn"
-                aria-label="Scroll top bookings right"
-                onClick={() => scrollTrack(topBookingsRef, 1)}
-              >
-                <ChevronRight size={18} />
-              </button>
-            </div>
-          </div>
 
-          <div className="pyt-horizontal-track" ref={topBookingsRef}>
-            {topBookingDestinations.map((dest) => (
-              <Link key={dest.id} to={`/destinations/${dest.slug}`} className="pyt-booking-card">
-                <div className="pyt-booking-media">
-                  <SmartImage src={dest.image} alt={dest.name} />
-                </div>
-                <div className="pyt-booking-body">
-                  <h3>{dest.name}</h3>
-                  <p className="pyt-booking-sample">{dest.sampleRecentBookingsLabel}</p>
-                  <div className="pyt-booking-price tabular-nums">
-                    From {formatInr(dest.startingPriceInr)} <span>per person (sample)</span>
-                  </div>
-                </div>
+              <div className="hero-cta-row">
+                <Link to="/customize-trip" className="asap-btn asap-btn--primary">
+                  <Sparkles size={16} aria-hidden="true" />
+                  Plan My Holiday
+                </Link>
+                <Link to="/packages" className="hero-ghost-btn">
+                  Explore {packages.length}+ Packages
+                  <ArrowRight size={15} aria-hidden="true" />
+                </Link>
+              </div>
+
+              <div className="hero-trust-inline">
+                <span>42 Global &amp; India Destinations</span>
+                <span aria-hidden="true">·</span>
+                <span>Custom Flight &amp; Stay Pacing</span>
+                <span aria-hidden="true">·</span>
+                <span>Advisor Verification Before Payment</span>
+              </div>
+            </div>
+
+            <div className="hero-slide-controls" aria-label="Hero showcase navigation">
+              <Link to={`/destinations/${currentSlide.slug}`} className="hero-slide-caption">
+                Featured: <strong>{currentSlide.caption}</strong> →
               </Link>
-            ))}
+              <div className="hero-slide-btns">
+                <button
+                  type="button"
+                  aria-label="Previous destination backdrop"
+                  onClick={() => handleSlideStep(-1)}
+                >
+                  <ChevronLeft size={16} />
+                </button>
+                <span className="tabular-nums">
+                  {heroIndex + 1} / {HERO_SLIDES.length}
+                </span>
+                <button
+                  type="button"
+                  aria-label="Next destination backdrop"
+                  onClick={() => handleSlideStep(1)}
+                >
+                  <ChevronRight size={16} />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="hero-floating-search">
+            <DestinationSearch variant="advanced" />
           </div>
         </div>
       </section>
 
-      {/* Section 4: Offers for you (Horizontal promo carousel with copyable coupon codes) */}
-      <section className="pyt-section pyt-section--light">
-        <div className="asap-container">
-          <div className="pyt-section-header">
-            <div>
-              <h2 className="asap-section-title">Offers for you</h2>
-              <p className="asap-section-subtitle">
-                Apply a sample promotional code on your booking request or custom trip builder
-              </p>
-            </div>
-            <div className="pyt-section-nav-group">
-              <button
-                type="button"
-                className="pyt-arrow-btn"
-                aria-label="Scroll offers left"
-                onClick={() => scrollTrack(offersTrackRef, -1)}
-              >
-                <ChevronLeft size={18} />
-              </button>
-              <button
-                type="button"
-                className="pyt-arrow-btn"
-                aria-label="Scroll offers right"
-                onClick={() => scrollTrack(offersTrackRef, 1)}
-              >
-                <ChevronRight size={18} />
-              </button>
-            </div>
-          </div>
-
-          <div className="pyt-offers-track" ref={offersTrackRef}>
-            {offers.map((offer) => (
-              <div key={offer.id} className="pyt-offer-card">
-                <div className="pyt-offer-top">
-                  <span className="pyt-offer-badge">{offer.discountLabel}</span>
-                  <button
-                    type="button"
-                    className="pyt-offer-code-btn"
-                    onClick={() => copyOfferCode(offer.code)}
-                  >
-                    <Tag size={13} />
-                    {offer.code}
-                  </button>
+      {/* 4. Business Trust Indicators */}
+      <section className="trust-strip-section">
+        <div className="asap-container trust-strip-grid">
+          {TRUST_HIGHLIGHTS.map((item, idx) => {
+            const Icon = TRUST_ICONS[idx % TRUST_ICONS.length];
+            return (
+              <div key={item.title} className="trust-strip-item">
+                <div className="trust-strip-icon">
+                  <Icon size={18} aria-hidden="true" />
                 </div>
-                <h3>{offer.title}</h3>
-                <p>{offer.subtitle}</p>
-                <div className="pyt-offer-meta tabular-nums">
-                  Min. estimate {formatInr(offer.minBookingInr)} · Valid till {offer.validTill}
+                <div>
+                  <strong>{item.title}</strong>
+                  <p>{item.detail}</p>
                 </div>
               </div>
-            ))}
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 5. Trending International Destinations (Tourlane-inspired Editorial Mosaic) */}
+      <section className="asap-section">
+        <div className="asap-container">
+          <div className="asap-section-header">
+            <div>
+              <div className="asap-section-kicker">Global Horizon</div>
+              <h2 className="asap-section-title">Trending International Destinations</h2>
+              <p className="asap-section-subtitle">
+                Editorial picks combining island sanctuaries, scenic European rail routes, and vibrant Asian cities.
+              </p>
+            </div>
+            <Link to="/international-holidays" className="asap-link-arrow">
+              All International Destinations
+              <ArrowRight size={15} />
+            </Link>
+          </div>
+
+          <div className="intl-editorial-mosaic">
+            {intlEditorial.map((dest, idx) => {
+              const slotClass =
+                idx === 0
+                  ? 'is-featured'
+                  : idx === 1 || idx === 2
+                  ? 'is-portrait'
+                  : 'is-landscape';
+              return (
+                <Link
+                  key={dest.id}
+                  to={`/destinations/${dest.slug}`}
+                  className={`editorial-dest-card ${slotClass}`}
+                >
+                  <SmartImage src={dest.image} alt={`${dest.name}, ${dest.country}`} />
+                  <div className="editorial-dest-scrim" aria-hidden="true" />
+                  <div className="editorial-dest-content">
+                    <div className="editorial-dest-meta">
+                      {dest.country} · {dest.idealDuration}
+                    </div>
+                    <h3>{dest.name}</h3>
+                    <div className="editorial-dest-bottom">
+                      <span className="tabular-nums">From {formatInr(dest.startingPriceInr)}</span>
+                      <span className="editorial-dest-link">
+                        Explore Destination <ArrowRight size={14} />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Section 5: Explore as per your vibe (Interactive category pills + filtered curated packages) */}
-      <section className="pyt-section">
+      {/* 6. Bestselling Holiday Packages */}
+      <section className="asap-section asap-section--muted">
         <div className="asap-container">
-          <div className="pyt-section-header">
+          <div className="asap-section-header">
             <div>
-              <h2 className="asap-section-title">Explore as per your vibe</h2>
+              <div className="asap-section-kicker">Curated Packages</div>
+              <h2 className="asap-section-title">Bestselling Holiday Packages</h2>
               <p className="asap-section-subtitle">
-                Switch travel styles to preview sample itineraries tailored to your pace
+                Transparent per-person sample fares across curated stays, guided tours, and custom itineraries.
               </p>
             </div>
             <Link to="/packages" className="asap-link-arrow">
-              Browse all {packages.length} packages
+              View all {packages.length} packages
               <ArrowRight size={15} />
             </Link>
           </div>
 
-          <div className="pyt-vibe-pills" role="tablist" aria-label="Travel vibes">
-            {VIBE_FILTERS.map((vibe) => (
+          <div className="home-tabs-row" role="tablist" aria-label="Package style tabs">
+            {PACKAGE_TABS.map((tab) => (
               <button
-                key={vibe.id}
+                key={tab.id}
                 type="button"
                 role="tab"
-                aria-selected={activeVibe === vibe.id}
-                className={`pyt-vibe-pill ${activeVibe === vibe.id ? 'is-active' : ''}`}
-                onClick={() => setActiveVibe(vibe.id)}
+                aria-selected={activeTab === tab.id}
+                className={`home-tab-btn ${activeTab === tab.id ? 'is-active' : ''}`}
+                onClick={() => setActiveTab(tab.id)}
               >
-                {vibe.label}
+                {tab.label}
               </button>
             ))}
           </div>
@@ -363,8 +345,8 @@ export default function HomePage() {
           ) : error ? (
             <ErrorState message={error} onRetry={refreshCatalog} />
           ) : (
-            <div className="pyt-vibe-grid">
-              {vibePackages.map((pkg) => (
+            <div className="home-pkg-grid">
+              {featuredPackages.map((pkg) => (
                 <PackageCard key={pkg.id} pkg={pkg} />
               ))}
             </div>
@@ -372,84 +354,386 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Section 6: TOURISM BOARD PARTNERS */}
-      <section className="pyt-section pyt-section--light">
+      {/* 7. Exclusive Travel Offers */}
+      <section className="asap-section asap-section--warm offers-band">
         <div className="asap-container">
-          <div className="pyt-section-header">
+          <div className="asap-section-header">
             <div>
-              <h2 className="pyt-uppercase-heading">TOURISM BOARD PARTNERS</h2>
+              <div className="asap-section-kicker">Seasonal Savings</div>
+              <h2 className="asap-section-title">Exclusive Travel Offers</h2>
               <p className="asap-section-subtitle">
-                Curated destination routes built around official seasonal highlights
+                Copy any sample promotional code to include with your booking request or custom trip quote.
               </p>
             </div>
-            <div className="pyt-section-nav-group">
-              <button
-                type="button"
-                className="pyt-arrow-btn"
-                aria-label="Scroll tourism partners left"
-                onClick={() => scrollTrack(partnersTrackRef, -1)}
-              >
-                <ChevronLeft size={18} />
-              </button>
-              <button
-                type="button"
-                className="pyt-arrow-btn"
-                aria-label="Scroll tourism partners right"
-                onClick={() => scrollTrack(partnersTrackRef, 1)}
-              >
-                <ChevronRight size={18} />
-              </button>
-            </div>
+            <Link to="/deals" className="asap-link-arrow">
+              View all {offers.length} travel deals
+              <ArrowRight size={15} />
+            </Link>
           </div>
 
-          <div className="pyt-partners-track" ref={partnersTrackRef}>
-            {TOURISM_BOARD_PARTNERS.map((partner) => (
-              <Link key={partner.id} to={`/destinations/${partner.slug}`} className="pyt-partner-card">
-                <div className="pyt-partner-kicker">{partner.tagline}</div>
-                <h3>{partner.board}</h3>
-                <p>{partner.focus}</p>
-                <span className="pyt-partner-link">
-                  Explore packages <ArrowRight size={13} />
-                </span>
+          <div className="home-offers-grid">
+            {offers.slice(0, 4).map((offer) => (
+              <div key={offer.id} className="home-offer-card">
+                <div className="home-offer-top">
+                  <span className="home-offer-discount">{offer.discountLabel}</span>
+                  <button
+                    type="button"
+                    className="home-offer-code"
+                    onClick={() => copyOfferCode(offer.code)}
+                  >
+                    <Tag size={13} aria-hidden="true" />
+                    {offer.code}
+                  </button>
+                </div>
+                <h3>{offer.title}</h3>
+                <p>{offer.subtitle}</p>
+                <div className="home-offer-meta tabular-nums">
+                  Min. estimate {formatInr(offer.minBookingInr)} · Valid till {offer.validTill}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Explore India (Distinct Split Editorial Layout) */}
+      <section className="asap-section">
+        <div className="asap-container explore-india-split">
+          <div className="explore-india-intro">
+            <div className="asap-section-kicker">Domestic Escapes</div>
+            <h2 className="asap-section-title">Explore India</h2>
+            <p className="asap-section-subtitle">
+              From Kashmir alpine meadows and heritage Rajasthan forts to Kerala backwaters and Andaman coral lagoons.
+            </p>
+
+            <ul className="explore-india-index">
+              {domesticEditorial.map((dest) => (
+                <li key={dest.id}>
+                  <Link to={`/destinations/${dest.slug}`}>
+                    <span>{dest.name}</span>
+                    <em className="tabular-nums">From {formatInr(dest.startingPriceInr)}</em>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <Link to="/domestic-holidays" className="asap-btn asap-btn--secondary">
+              View All India Packages
+              <ArrowRight size={15} />
+            </Link>
+          </div>
+
+          <div className="explore-india-grid">
+            {domesticEditorial.map((dest, idx) => (
+              <Link
+                key={dest.id}
+                to={`/destinations/${dest.slug}`}
+                className={`editorial-dest-card ${idx === 0 ? 'is-india-lead' : 'is-landscape'}`}
+              >
+                <SmartImage src={dest.image} alt={`${dest.name} holiday escape`} />
+                <div className="editorial-dest-scrim" aria-hidden="true" />
+                <div className="editorial-dest-content">
+                  <div className="editorial-dest-meta">
+                    {dest.region} · {dest.idealDuration}
+                  </div>
+                  <h3>{dest.name}</h3>
+                  <div className="editorial-dest-bottom">
+                    <span className="tabular-nums">From {formatInr(dest.startingPriceInr)}</span>
+                    <span className="editorial-dest-link">
+                      Explore Destination <ArrowRight size={14} />
+                    </span>
+                  </div>
+                </div>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Section 7: REAL TRIPS, REAL PEOPLE (Dark band with sample traveller review cards) */}
-      <section className="pyt-real-trips">
+      {/* 9. Holidays by Travel Style */}
+      <section className="asap-section asap-section--muted">
         <div className="asap-container">
-          <div className="pyt-real-trips-head">
-            <h2 className="pyt-real-trips-title">REAL TRIPS, REAL PEOPLE</h2>
-            <p>
-              Sample traveller stories showing how ASAP Holidays sequences flights, transfers, and stays.
-            </p>
+          <div className="asap-section-header">
+            <div>
+              <div className="asap-section-kicker">Tailored Experiences</div>
+              <h2 className="asap-section-title">Holidays by Travel Style</h2>
+              <p className="asap-section-subtitle">
+                Choose the pace, hotel character, and group format that matches how you love to travel.
+              </p>
+            </div>
           </div>
 
-          <div className="pyt-stories-grid">
-            {SAMPLE_TESTIMONIALS.map((story) => (
-              <article key={story.id} className="pyt-story-card">
-                <div className="pyt-story-rating">
-                  <Star size={14} fill="currentColor" />
-                  <span className="tabular-nums">{story.rating}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{story.trip}</span>
+          <div className="travel-styles-grid">
+            {TRAVEL_STYLES.map((style) => (
+              <Link key={style.title} to={style.to} className="travel-style-card">
+                <div className="travel-style-thumb">
+                  <SmartImage src={style.image} alt={style.title} />
+                </div>
+                <div className="travel-style-body">
+                  <h3>{style.title}</h3>
+                  <p>{style.summary}</p>
+                  <span className="travel-style-cta">
+                    Explore style <ArrowRight size={14} />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 10. Honeymoon and Romantic Escapes */}
+      <section className="asap-section asap-section--warm">
+        <div className="asap-container">
+          <div className="asap-section-header">
+            <div>
+              <div className="asap-section-kicker">For Couples</div>
+              <h2 className="asap-section-title">Honeymoon &amp; Romantic Escapes</h2>
+              <p className="asap-section-subtitle">
+                Unhurried island villas, scenic cliffside terraces, and private transfers crafted for two.
+              </p>
+            </div>
+            <Link to="/honeymoon-packages" className="asap-link-arrow">
+              All Honeymoon Packages
+              <ArrowRight size={15} />
+            </Link>
+          </div>
+
+          <div className="home-pkg-grid">
+            {honeymoonPackages.map((pkg) => (
+              <PackageCard key={pkg.id} pkg={pkg} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 11. Luxury Travel Experiences (Dark Editorial Contrast Band) */}
+      <section className="asap-section luxury-contrast-band">
+        <div className="asap-container">
+          <div className="asap-section-header">
+            <div>
+              <div className="asap-section-kicker">Signature Collection</div>
+              <h2 className="asap-section-title" style={{ color: '#ffffff' }}>
+                Luxury Travel Experiences
+              </h2>
+              <p className="asap-section-subtitle" style={{ color: '#cbd5e1' }}>
+                Handpicked 5-star suites, private seaplane or chauffeur transfers, and concierge sightseeing.
+              </p>
+            </div>
+            <Link to="/luxury-holidays" className="asap-link-arrow" style={{ color: '#ffffff' }}>
+              Explore Luxury Collection
+              <ArrowRight size={15} />
+            </Link>
+          </div>
+
+          <div className="home-pkg-grid">
+            {luxuryPackages.map((pkg) => (
+              <PackageCard key={pkg.id} pkg={pkg} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 12. Personalized Holiday Planning Studio */}
+      <section className="asap-section">
+        <div className="asap-container planner-studio-grid">
+          <div className="planner-studio-media">
+            <SmartImage
+              src="/src/assets/images/dest_bali_terraces_1797352477072.jpg"
+              alt="Custom Bali terrace holiday itinerary planning"
+            />
+          </div>
+
+          <div className="planner-studio-copy">
+            <div className="asap-section-kicker">Interactive Trip Builder</div>
+            <h2 className="asap-section-title">Personalized Holiday Planning, Step by Step</h2>
+            <p className="asap-section-subtitle">
+              Build your custom holiday around your departure city, travel dates, stay category, and
+              favourite experiences—and review an instant sample budget before talking to an advisor.
+            </p>
+
+            <div className="planner-studio-list">
+              <div>
+                <strong className="tabular-nums">01. Route &amp; Dates</strong>
+                <span>Choose destinations, flights hub, duration, and adult/child travellers.</span>
+              </div>
+              <div>
+                <strong className="tabular-nums">02. Stays &amp; Activities</strong>
+                <span>Select 3-Star to 5-Star resorts, pacing preferences, and must-do experiences.</span>
+              </div>
+              <div>
+                <strong className="tabular-nums">03. Advisor Verification</strong>
+                <span>Receive live flight &amp; hotel availability verification with zero card charges.</span>
+              </div>
+            </div>
+
+            <div className="planner-studio-actions">
+              <Link to="/customize-trip" className="asap-btn asap-btn--primary">
+                Launch Trip Customizer
+                <ArrowRight size={15} />
+              </Link>
+              <Link to="/visa-services" className="asap-btn asap-btn--outline">
+                Check Visa Guidelines
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 13. Why Travel With ASAP Holidays */}
+      <section className="asap-section asap-section--muted">
+        <div className="asap-container">
+          <div className="asap-section-header">
+            <div>
+              <div className="asap-section-kicker">The ASAP Standard</div>
+              <h2 className="asap-section-title">Why Travel With ASAP Holidays</h2>
+            </div>
+            <Link to="/about-us" className="asap-link-arrow">
+              About ASAP Holidays
+              <ArrowRight size={15} />
+            </Link>
+          </div>
+
+          <div className="why-pillars-grid">
+            {WHY_CHOOSE_POINTS.map((point) => (
+              <div key={point.number} className="why-pillar-item">
+                <span className="why-pillar-num tabular-nums">{point.number}</span>
+                <h3>{point.title}</h3>
+                <p>{point.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 14. Customer Travel Stories */}
+      <section id="reviews" className="asap-section">
+        <div className="asap-container">
+          <div className="asap-section-header">
+            <div>
+              <div className="asap-section-kicker">Traveller Feedback</div>
+              <h2 className="asap-section-title">Customer Travel Stories</h2>
+              <p className="asap-section-subtitle">
+                Clearly labeled sample customer reviews illustrating how ASAP Holidays coordinates multi-city routes.
+              </p>
+            </div>
+          </div>
+
+          <div className="stories-editorial-grid">
+            {SAMPLE_TESTIMONIALS.slice(0, 6).map((story) => (
+              <article key={story.id} className="story-editorial-card">
+                <div className="story-editorial-top">
+                  <span className="story-stars tabular-nums">
+                    <Star size={14} fill="currentColor" aria-hidden="true" />
+                    {story.rating}
+                  </span>
+                  <span className="story-trip-name">{story.trip}</span>
                 </div>
                 <blockquote>“{story.quote}”</blockquote>
-                <div className="pyt-story-footer">
+                <div className="story-author-line">
                   <strong>{story.name}</strong>
-                  <span>{story.city} · Sample Verified Review</span>
+                  <span>{story.city} · Sample Customer Review</span>
                 </div>
               </article>
             ))}
           </div>
+        </div>
+      </section>
 
-          <div className="pyt-real-trips-cta">
-            <Link to="/customize-trip" className="asap-btn asap-btn--primary">
-              <Compass size={16} />
-              Customize Your Trip Now
+      {/* 15. Travel Inspiration and Blogs (Asymmetric Editorial Magazine Layout) */}
+      <section className="asap-section asap-section--muted">
+        <div className="asap-container">
+          <div className="asap-section-header">
+            <div>
+              <div className="asap-section-kicker">Field Notes</div>
+              <h2 className="asap-section-title">Travel Inspiration &amp; Blogs</h2>
+              <p className="asap-section-subtitle">
+                Destination guides, scenic rail tips, and seasonal calendars prepared by travel planners.
+              </p>
+            </div>
+            <Link to="/blog" className="asap-link-arrow">
+              Read all {blogs.length} articles
+              <ArrowRight size={15} />
             </Link>
+          </div>
+
+          <div className="blog-editorial-grid">
+            {leadBlog && (
+              <Link to={`/blog/${leadBlog.slug}`} className="blog-lead-card">
+                <div className="blog-lead-media">
+                  <SmartImage src={leadBlog.image} alt={leadBlog.title} />
+                </div>
+                <div className="blog-lead-body">
+                  <div className="blog-meta-line">
+                    <span>{leadBlog.category}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{leadBlog.readTime}</span>
+                  </div>
+                  <h3>{leadBlog.title}</h3>
+                  <p>{leadBlog.excerpt}</p>
+                  <span className="blog-read-more">
+                    Read travel guide <ArrowRight size={14} />
+                  </span>
+                </div>
+              </Link>
+            )}
+
+            <div className="blog-side-stack">
+              {secondaryBlogs.map((blog) => (
+                <Link key={blog.id} to={`/blog/${blog.slug}`} className="blog-row-card">
+                  <div className="blog-row-media">
+                    <SmartImage src={blog.image} alt={blog.title} />
+                  </div>
+                  <div className="blog-row-body">
+                    <div className="blog-meta-line">
+                      <span>{blog.category}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{blog.readTime}</span>
+                    </div>
+                    <h3>{blog.title}</h3>
+                    <p>{blog.excerpt}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 16. Frequently Asked Questions */}
+      <section id="faqs" className="asap-section">
+        <div className="asap-container faq-split-grid">
+          <div className="faq-intro-col">
+            <div className="asap-section-kicker">Helpful Answers</div>
+            <h2 className="asap-section-title">Frequently Asked Questions</h2>
+            <p className="asap-section-subtitle">
+              Clear answers on sample pricing, custom itineraries, visa documentation, and live quote verification.
+            </p>
+            <div style={{ marginTop: '20px' }}>
+              <Link to="/contact-us" className="asap-btn asap-btn--outline asap-btn--sm">
+                Ask a Question
+              </Link>
+            </div>
+          </div>
+
+          <div className="faq-accordion-col">
+            {HOMEPAGE_FAQS.map((faq, idx) => {
+              const isOpen = openFaqIdx === idx;
+              return (
+                <div key={faq.q} className={`home-faq-item ${isOpen ? 'is-open' : ''}`}>
+                  <button
+                    type="button"
+                    className="home-faq-trigger"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenFaqIdx(isOpen ? -1 : idx)}
+                  >
+                    <span>{faq.q}</span>
+                    <ChevronDown size={17} />
+                  </button>
+                  {isOpen && <p className="home-faq-answer">{faq.a}</p>}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

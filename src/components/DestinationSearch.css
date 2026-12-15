@@ -14,14 +14,14 @@
   gap: 8px;
   background: #ffffff;
   border: 1px solid var(--color-border-strong);
-  border-radius: 12px;
+  border-radius: 10px;
   padding: 5px 5px 5px 16px;
-  min-height: 54px;
+  min-height: 52px;
   box-shadow: var(--shadow-card);
 }
 
 .dest-search--compact .dest-search-form {
-  min-height: 44px;
+  min-height: 46px;
   box-shadow: none;
   padding: 4px 4px 4px 12px;
 }
@@ -66,15 +66,15 @@
 }
 
 .dest-search-clear:hover {
-  color: var(--color-secondary);
-  background: #e5e7eb;
+  color: var(--color-heading);
+  background: var(--color-border);
 }
 
 .dest-search-submit {
   background: var(--color-primary);
   color: #ffffff;
   border: none;
-  border-radius: 9px;
+  border-radius: 8px;
   padding: 11px 20px;
   font-family: var(--font-display);
   font-size: 14px;
@@ -94,13 +94,14 @@
   top: calc(100% + 8px);
   left: 0;
   right: 0;
+  min-width: min(360px, 90vw);
   background: #ffffff;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-hover);
-  z-index: 65;
+  z-index: 75;
   padding: 8px;
-  max-height: 400px;
+  max-height: 380px;
   overflow-y: auto;
   text-align: left;
 }
@@ -120,11 +121,11 @@
 
 .dest-search-group-label {
   padding: 6px 10px;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--color-ink-subtle);
+  letter-spacing: 0.05em;
+  color: var(--color-ink-muted);
 }
 
 .dest-search-clear-history {
@@ -154,7 +155,7 @@
 
 .dest-search-option:hover,
 .dest-search-option.is-highlighted {
-  background: var(--color-primary-soft);
+  background: var(--color-bg-warm);
 }
 
 .dest-search-option-left {
@@ -178,7 +179,7 @@
 .dest-search-option-left strong {
   font-size: 14px;
   font-weight: 600;
-  color: var(--color-secondary);
+  color: var(--color-heading);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -192,7 +193,7 @@
 .dest-search-option-price {
   font-size: 12px;
   font-weight: 600;
-  color: var(--color-secondary);
+  color: var(--color-heading);
   white-space: nowrap;
 }
 
@@ -215,8 +216,207 @@
   flex-wrap: wrap;
 }
 
-@media (max-width: 540px) {
-  .dest-search-submit {
-    padding: 10px 14px;
+/* Floating Advanced Holiday Search Panel */
+.dest-search--advanced {
+  max-width: 1256px;
+}
+
+.adv-search-panel {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  box-shadow: 0 22px 54px rgba(17, 24, 39, 0.22);
+  text-align: left;
+}
+
+.adv-search-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr 0.95fr auto;
+  gap: 10px;
+  align-items: end;
+}
+
+.adv-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.adv-field label {
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+}
+
+.adv-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-bg-light);
+  padding: 0 11px;
+  height: 46px;
+  width: 100%;
+  text-align: left;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.adv-input-wrap:focus-within {
+  border-color: var(--color-primary);
+  background: #ffffff;
+}
+
+.adv-input-wrap svg {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.adv-input-wrap input,
+.adv-input-wrap select {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+.adv-travellers-trigger {
+  cursor: pointer;
+}
+
+.adv-travellers-trigger span {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-heading);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.adv-travellers-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 248px;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-hover);
+  padding: 14px;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.adv-traveller-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.adv-traveller-row strong {
+  display: block;
+  font-size: 13.5px;
+  color: var(--color-heading);
+}
+
+.adv-traveller-row small {
+  font-size: 11.5px;
+  color: var(--color-ink-muted);
+}
+
+.adv-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  padding: 3px 6px;
+}
+
+.adv-stepper button {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 5px;
+  background: var(--color-bg-light);
+  color: var(--color-heading);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.adv-stepper span {
+  font-size: 13.5px;
+  font-weight: 700;
+  min-width: 16px;
+  text-align: center;
+}
+
+.adv-search-submit {
+  height: 46px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.adv-search-submit:hover {
+  background: var(--color-primary-hover);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 1120px) {
+  .adv-search-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .adv-field--destination {
+    grid-column: span 2;
+  }
+
+  .adv-search-submit {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 680px) {
+  .adv-search-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .adv-field--destination,
+  .adv-search-submit {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .adv-search-grid {
+    grid-template-columns: 1fr;
   }
 }

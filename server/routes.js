@@ -86,6 +86,9 @@ export function registerApiRoutes(app) {
     const category = cleanString(req.query.category, 40);
     const hotel = cleanString(req.query.hotel, 40);
     const maxBudget = Number(req.query.maxBudget);
+    const minRating = Number(req.query.minRating);
+    const flights = req.query.flights;
+    const meals = req.query.meals;
 
     if (q) {
       items = items.filter(
@@ -107,6 +110,15 @@ export function registerApiRoutes(app) {
     }
     if (Number.isFinite(maxBudget) && maxBudget > 0) {
       items = items.filter((p) => p.samplePriceInr <= maxBudget);
+    }
+    if (Number.isFinite(minRating) && minRating > 0) {
+      items = items.filter((p) => (p.rating || 0) >= minRating);
+    }
+    if (flights === 'true') {
+      items = items.filter((p) => Boolean(p.flightsIncluded));
+    }
+    if (meals === 'true') {
+      items = items.filter((p) => Boolean(p.mealsIncluded));
     }
 
     res.json({ packages: items });
@@ -318,7 +330,7 @@ export function registerApiRoutes(app) {
 
     const record = {
       id: `enq-${crypto.randomUUID().slice(0, 8)}`,
-      source: ['contact', 'package', 'custom_trip', 'whatsapp'].includes(req.body?.source)
+      source: ['contact', 'package', 'custom_trip', 'whatsapp', 'callback', 'visa'].includes(req.body?.source)
         ? req.body.source
         : 'contact',
       name,
@@ -350,6 +362,31 @@ export function registerApiRoutes(app) {
     });
 
     res.status(201).json({ enquiry: record });
+  });
+
+  app.post('/api/newsletter', (req, res) => {
+    const email = cleanString(req.body?.email, 120).toLowerCase();
+    if (!isValidEmail(email)) {
+      return res.status(400).json({ error: 'Please enter a valid email address.' });
+    }
+    const existing = db
+      .read()
+      .newsletterSubscribers?.find((item) => item.email === email);
+    if (existing) {
+      return res.json({ subscriber: existing, alreadySubscribed: true });
+    }
+    const subscriber = {
+      id: `sub-${crypto.randomUUID().slice(0, 8)}`,
+      email,
+      createdAt: new Date().toISOString(),
+    };
+    db.mutate((state) => {
+      if (!Array.isArray(state.newsletterSubscribers)) {
+        state.newsletterSubscribers = [];
+      }
+      state.newsletterSubscribers.unshift(subscriber);
+    });
+    return res.status(201).json({ subscriber, alreadySubscribed: false });
   });
 
   app.post('/api/bookings', async (req, res) => {

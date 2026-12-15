@@ -15,8 +15,50 @@ export const TRAVEL_CATEGORIES = [
   { id: 'Honeymoon', label: 'Honeymoon', description: 'Private villas & romantic pacing' },
   { id: 'Family', label: 'Family', description: 'All-ages comfort & transfers' },
   { id: 'Luxury', label: 'Luxury', description: '5-star suites & private chauffeurs' },
+  { id: 'Group Tours', label: 'Group Tours', description: 'Guided small-group departures' },
+  { id: 'Cruise', label: 'Cruise Holidays', description: 'Ocean & fjord sailings' },
   { id: 'Adventure', label: 'Adventure', description: 'Reefs, trails & alpine passes' },
   { id: 'Cultural', label: 'Cultural', description: 'Heritage cities & local craft' },
+];
+
+export const ANNOUNCEMENT_ITEMS = [
+  {
+    id: 'ann-1',
+    text: 'Sample Offer: Save up to ₹12,500 on 2026–27 International & India escapes — Code: LUXURYVIP',
+    link: '/deals',
+    linkLabel: 'View Travel Deals',
+  },
+];
+
+export const VISA_GUIDE_LIST = [
+  {
+    id: 'visa-schengen',
+    region: 'Europe (Schengen)',
+    countries: 'Switzerland, France, Italy, Austria, Spain, Greece',
+    timeline: '15 – 21 working days',
+    assistance: 'Appointment booking, confirmed hotel vouchers, day-wise travel itinerary & insurance checklist.',
+  },
+  {
+    id: 'visa-uae',
+    region: 'Dubai & UAE',
+    countries: 'Dubai, Abu Dhabi',
+    timeline: '3 – 5 working days (e-Visa)',
+    assistance: 'Online e-Visa filing with passport scan, return airfare block & confirmed hotel stay.',
+  },
+  {
+    id: 'visa-free-easy',
+    region: 'Visa-Free & On-Arrival Destinations',
+    countries: 'Maldives, Thailand, Mauritius, Seychelles, Sri Lanka, Bali, Malaysia, Kazakhstan',
+    timeline: 'Arrival / e-Arrival card',
+    assistance: 'Pre-departure digital arrival card preparation, return ticket compliance & resort confirmation letters.',
+  },
+  {
+    id: 'visa-apac',
+    region: 'Japan, Australia, Singapore & Vietnam',
+    countries: 'Japan, Australia, Singapore, Vietnam',
+    timeline: '5 – 15 working days',
+    assistance: 'Authorized agent e-Visa / sticker submission, day-wise itinerary letters & bank statement guidelines.',
+  },
 ];
 
 export const BUDGET_BRACKETS = [
@@ -107,7 +149,7 @@ export const SAMPLE_TESTIMONIALS = [
     city: 'Chennai',
     rating: 4.9,
     quote:
-      'Sample traveller story: ASAP Holidays matched our morning arrival flight straight to the seaplane lounge so we reached our water villa before lunch without waiting in Male.',
+      'Sample traveller review: ASAP Holidays matched our morning arrival flight straight to the seaplane lounge so we reached our water villa before lunch without waiting in Male.',
   },
   {
     id: 'test-2',
@@ -116,7 +158,7 @@ export const SAMPLE_TESTIMONIALS = [
     city: 'New Delhi',
     rating: 4.9,
     quote:
-      'Sample traveller story: Traveling with two kids and grandparents was effortless because every Swiss Travel Pass transfer and mountain excursion was pre-sequenced.',
+      'Sample traveller review: Traveling with two kids and grandparents was effortless because every Swiss Travel Pass transfer and mountain excursion was pre-sequenced.',
   },
   {
     id: 'test-3',
@@ -125,7 +167,7 @@ export const SAMPLE_TESTIMONIALS = [
     city: 'Bengaluru',
     rating: 4.8,
     quote:
-      'Sample traveller story: Splitting three nights in Ubud and three nights in Uluwatu saved us hours of driving and gave us both misty jungle mornings and ocean sunsets.',
+      'Sample traveller review: Splitting three nights in Ubud and three nights in Uluwatu saved us hours of driving and gave us both misty jungle mornings and ocean sunsets.',
   },
   {
     id: 'test-4',
@@ -134,7 +176,61 @@ export const SAMPLE_TESTIMONIALS = [
     city: 'Pune',
     rating: 4.8,
     quote:
-      'Sample traveller story: Our private shikara at dawn and pre-booked Gulmarg Gondola slots made the entire family trip smooth even during peak season.',
+      'Sample traveller review: Our private shikara at dawn and pre-booked Gulmarg Gondola slots made the entire family trip smooth even during peak season.',
+  },
+  {
+    id: 'test-5',
+    name: 'Anjali & Devendra Kulkarni',
+    trip: 'Greece 7N Athens & Santorini',
+    city: 'Mumbai',
+    rating: 4.9,
+    quote:
+      'Sample traveller review: Our advisor booked early-morning Acropolis entry and an Imerovigli sunset terrace away from cruise ship crowds.',
+  },
+  {
+    id: 'test-6',
+    name: 'Pranav & Shreya Nambiar',
+    trip: 'Japan 8N Cherry Blossom Rail',
+    city: 'Hyderabad',
+    rating: 4.9,
+    quote:
+      'Sample traveller review: Open-jaw flights into Tokyo and out of Osaka plus luggage forwarding between hotels made Shinkansen travel completely seamless.',
+  },
+  {
+    id: 'test-7',
+    name: 'Meenakshi Sundaram & Group',
+    trip: 'Dubai 5N Marina & Yas Island',
+    city: 'Coimbatore',
+    rating: 4.8,
+    quote:
+      'Sample traveller review: Travelling as a multi-family group of eight, private van transfers and pre-reserved Burj Khalifa sunset slots saved huge time.',
+  },
+  {
+    id: 'test-8',
+    name: 'Varun & Tanya Malhotra',
+    trip: 'Vietnam 6N Ha Long & Hoi An',
+    city: 'Gurugram',
+    rating: 4.9,
+    quote:
+      'Sample traveller review: An overnight balcony cabin on Ha Long Bay paired with riverside lantern walks in Hoi An hit the exact balance we wanted.',
+  },
+  {
+    id: 'test-9',
+    name: 'Farhan & Sana Qureshi',
+    trip: 'Kerala 5N Munnar & Houseboat',
+    city: 'Ahmedabad',
+    rating: 4.8,
+    quote:
+      'Sample traveller review: Waking up over tea hills in Munnar and dining on freshly cooked Kerala fare aboard our private Alleppey houseboat was unforgettable.',
+  },
+  {
+    id: 'test-10',
+    name: 'Rohan Chatterjee',
+    trip: 'Singapore & Cruise 5N Escape',
+    city: 'Kolkata',
+    rating: 4.9,
+    quote:
+      'Sample traveller review: Combining Sentosa family attractions with a three-night Penang ocean cruise gave our parents and kids a balanced holiday.',
   },
 ];
 
@@ -145,7 +241,7 @@ export const HOMEPAGE_FAQS = [
   },
   {
     q: 'Can I customize hotel categories, nights, or activities in any package?',
-    a: 'Yes. Every itinerary can be tailored using the 10-step Customize Your Trip planner or directly from any package details page. You can upgrade hotels, add extra nights, or swap sightseeing excursions.',
+    a: 'Yes. Every itinerary can be tailored using the multi-step Customize Your Trip planner or directly from any package details page. You can upgrade hotels, add extra nights, or swap sightseeing excursions.',
   },
   {
     q: 'Do you charge my card immediately when I submit a booking request?',
@@ -241,4 +337,5 @@ export const TOURISM_BOARD_PARTNERS = [
     focus: 'Dal Lake houseboats & Gulmarg snow',
   },
 ];
+
 

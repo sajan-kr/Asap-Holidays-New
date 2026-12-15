@@ -9,6 +9,7 @@ export default function MainLayout({ children }) {
       <a href="#main-content" className="asap-skip-link">
         Skip to content
       </a>
+
       <Navbar />
       <main id="main-content" className="asap-main">
         {children}

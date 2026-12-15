@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { MessageCircle, Send, X } from 'lucide-react';
 import { useTravelData } from '../context/TravelDataContext';
 import { useToast } from '../context/ToastContext';
@@ -6,6 +7,7 @@ import { api } from '../services/api';
 import './WhatsAppButton.css';
 
 export default function WhatsAppButton() {
+  const { pathname } = useLocation();
   const { whatsappNumber } = useTravelData();
   const { showToast } = useToast();
   const [open, setOpen] = useState(false);
@@ -13,6 +15,7 @@ export default function WhatsAppButton() {
   const [phone, setPhone] = useState('');
   const [destination, setDestination] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const isPkgDetail = pathname.startsWith('/packages/');
 
   const handleQuickSubmit = async (e) => {
     e.preventDefault();
@@ -52,7 +55,7 @@ export default function WhatsAppButton() {
   };
 
   return (
-    <div className="wa-widget">
+    <div className={`wa-widget ${isPkgDetail ? 'is-pkg-detail' : ''}`}>
       {open && (
         <div className="wa-popover" role="dialog" aria-label="WhatsApp Travel Concierge">
           <div className="wa-popover-header">
