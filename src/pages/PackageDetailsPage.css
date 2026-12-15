@@ -1,9 +1,9 @@
 .pkg-details-hero {
   position: relative;
-  min-height: 390px;
+  min-height: 330px;
   display: flex;
   align-items: flex-end;
-  padding: 56px 0 38px;
+  padding: 40px 0 30px;
   background: var(--color-dark-surface);
 }
 
@@ -18,8 +18,8 @@
   inset: 0;
   background: linear-gradient(
     to top,
-    rgba(17, 24, 39, 0.92) 0%,
-    rgba(17, 24, 39, 0.56) 60%,
+    rgba(17, 24, 39, 0.9) 0%,
+    rgba(17, 24, 39, 0.54) 60%,
     rgba(17, 24, 39, 0.28) 100%
   );
 }
@@ -35,23 +35,23 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.86);
-  margin-bottom: 10px;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 8px;
 }
 
 .pkg-details-hero-content h1 {
   color: #ffffff;
-  font-size: clamp(1.85rem, 3.3vw, 2.75rem);
-  font-weight: 800;
-  margin-bottom: 10px;
+  font-size: clamp(1.75rem, 3vw, 2.45rem);
+  font-weight: 700;
+  margin-bottom: 8px;
 }
 
 .pkg-details-hero-content p {
-  margin: 0 0 20px;
-  font-size: 15.5px;
+  margin: 0 0 16px;
+  font-size: 14.5px;
   color: rgba(255, 255, 255, 0.9);
-  max-width: 66ch;
+  max-width: 64ch;
 }
 
 .pkg-details-hero-btns {
@@ -81,9 +81,9 @@
   border: none;
   border-bottom: 2px solid transparent;
   background: transparent;
-  padding: 14px 14px;
+  padding: 12px 13px;
   font-family: var(--font-display);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--color-ink-muted);
   cursor: pointer;
@@ -102,20 +102,20 @@
 }
 
 .pkg-scroll-target {
-  scroll-margin-top: calc(var(--header-height) + 64px);
+  scroll-margin-top: calc(var(--header-height) + 48px);
 }
 
 .pkg-details-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(330px, 0.85fr);
-  gap: 36px;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 28px;
   align-items: start;
 }
 
 .pkg-main-col {
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: 28px;
 }
 
 .pkg-gallery-strip {
@@ -145,9 +145,9 @@
 }
 
 .pkg-block h2 {
-  font-size: 22px;
-  font-weight: 800;
-  margin-bottom: 14px;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 12px;
 }
 
 .pkg-block-head {
@@ -527,34 +527,34 @@
 /* Desktop Sticky Pricing Card */
 .pkg-sticky-card {
   position: sticky;
-  top: calc(var(--header-height) + 64px);
+  top: calc(var(--header-height) + 54px);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: #ffffff;
-  padding: 24px;
+  padding: 20px;
   box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 14px;
 }
 
 .pkg-price-header {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  padding-bottom: 14px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--color-border);
 }
 
 .pkg-sidebar-price {
   font-family: var(--font-display);
-  font-size: 28px;
-  font-weight: 800;
+  font-size: 24px;
+  font-weight: 700;
   color: var(--color-heading);
 }
 
 .pkg-sidebar-price span {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 400;
   color: var(--color-ink-muted);
 }
@@ -763,11 +763,11 @@
     background: #ffffff;
     border-top: 1px solid var(--color-border);
     box-shadow: 0 -6px 20px rgba(17, 24, 39, 0.08);
-    padding: 10px 16px;
+    padding: 8px 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
   }
 
   .pkg-mobile-bar-price {

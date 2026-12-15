@@ -77,10 +77,9 @@ export default function Footer() {
         <div className="asap-container pre-footer-grid">
           <div className="pre-footer-copy">
             <span className="pre-footer-kicker">Custom Holiday Consultation</span>
-            <h2>Your Next Adventure Starts Here.</h2>
+            <h2>Let’s Plan Your Next Extraordinary Journey.</h2>
             <p>
-              Tell us where you want to go, and our travel experts will help you create your perfect
-              holiday.
+              Speak with our travel experts and discover a holiday designed around you.
             </p>
             <div className="pre-footer-actions">
               <Link to="/customize-trip" className="asap-btn asap-btn--primary">
@@ -88,7 +87,7 @@ export default function Footer() {
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
               <Link to="/contact-us" className="asap-btn asap-btn--outline">
-                Talk to a Travel Expert
+                Talk to an Expert
               </Link>
             </div>
           </div>

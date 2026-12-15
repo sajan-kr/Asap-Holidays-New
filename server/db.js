@@ -10,7 +10,7 @@ import {
   SEED_PACKAGES,
 } from './seedData.js';
 
-const CATALOG_VERSION = 4;
+const CATALOG_VERSION = 5;
 
 function createInitialDb() {
   return {

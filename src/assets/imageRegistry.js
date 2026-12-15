@@ -10,6 +10,12 @@ import keralaImg from './images/dest_kerala_backwaters_1797356481980.jpg';
 import rajasthanImg from './images/dest_rajasthan_palace_1797356481741.jpg';
 import vietnamImg from './images/dest_vietnam_halong_1797356481937.jpg';
 import parisImg from './images/dest_europe_paris_1797356484431.jpg';
+import singaporeImg from './images/dest_singapore_marina_1797359726321.jpg';
+import italyImg from './images/dest_italy_amalfi_1797359724052.jpg';
+import turkeyImg from './images/dest_turkey_cappadocia_1797359722518.jpg';
+import himachalImg from './images/dest_himachal_spiti_1797359725737.jpg';
+import andamanImg from './images/dest_andaman_beach_1797359725255.jpg';
+import cruiseImg from './images/dest_ocean_cruise_1797359723118.jpg';
 
 const ASSET_MAP = {
   '/src/assets/images/hero_maldives_lagoon_1797352475012.jpg': maldivesImg,
@@ -24,6 +30,12 @@ const ASSET_MAP = {
   '/src/assets/images/dest_rajasthan_palace_1797356481741.jpg': rajasthanImg,
   '/src/assets/images/dest_vietnam_halong_1797356481937.jpg': vietnamImg,
   '/src/assets/images/dest_europe_paris_1797356484431.jpg': parisImg,
+  '/src/assets/images/dest_singapore_marina_1797359726321.jpg': singaporeImg,
+  '/src/assets/images/dest_italy_amalfi_1797359724052.jpg': italyImg,
+  '/src/assets/images/dest_turkey_cappadocia_1797359722518.jpg': turkeyImg,
+  '/src/assets/images/dest_himachal_spiti_1797359725737.jpg': himachalImg,
+  '/src/assets/images/dest_andaman_beach_1797359725255.jpg': andamanImg,
+  '/src/assets/images/dest_ocean_cruise_1797359723118.jpg': cruiseImg,
 };
 
 export const DEFAULT_FALLBACK_IMAGE = maldivesImg;

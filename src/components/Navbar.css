@@ -2,23 +2,23 @@
 .asap-utility-bar {
   background: var(--color-secondary);
   color: #cbd5e1;
-  font-size: 12px;
+  font-size: 11.5px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .asap-utility-inner {
-  min-height: 36px;
+  min-height: var(--utility-bar-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
 }
 
 .asap-utility-left,
 .asap-utility-right {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
   flex-wrap: wrap;
 }
 
@@ -27,7 +27,7 @@
 .asap-utility-auth {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   color: #cbd5e1;
   white-space: nowrap;
   transition: color var(--transition-fast);
@@ -54,13 +54,13 @@
 .asap-utility-auth-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   background: transparent;
   border: none;
   padding: 2px 0;
   color: #ffffff;
   font-weight: 600;
-  font-size: 12px;
+  font-size: 11.5px;
   cursor: pointer;
   white-space: nowrap;
 }
@@ -78,7 +78,7 @@
 }
 
 .asap-header.is-scrolled {
-  box-shadow: 0 6px 24px rgba(17, 24, 39, 0.08);
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.07);
 }
 
 .asap-header-inner {
@@ -86,7 +86,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
 }
 
 .asap-logo-link {
@@ -98,17 +98,17 @@
 .asap-nav {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 22px;
 }
 
 .asap-nav-link {
   font-family: var(--font-display);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--color-heading);
   background: transparent;
   border: none;
-  padding: 12px 0;
+  padding: 10px 0;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
@@ -144,14 +144,14 @@
 /* Mega Menu */
 .asap-mega-menu {
   position: absolute;
-  top: calc(100% + 12px);
-  left: -32px;
-  width: min(960px, 90vw);
+  top: calc(100% + 10px);
+  left: -24px;
+  width: min(920px, 90vw);
   background: #ffffff;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: 10px;
   box-shadow: var(--shadow-hover);
-  padding: 24px;
+  padding: 20px;
   z-index: 95;
 }
 
@@ -349,9 +349,9 @@
 
 .asap-icon-link {
   position: relative;
-  width: 40px;
-  height: 40px;
-  border-radius: 8px;
+  width: 38px;
+  height: 38px;
+  border-radius: 7px;
   border: 1px solid transparent;
   background: transparent;
   display: inline-flex;
@@ -392,13 +392,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  height: 38px;
   background: var(--color-primary);
   color: #ffffff;
   font-family: var(--font-display);
   font-size: 13.5px;
-  font-weight: 700;
-  padding: 10px 18px;
-  border-radius: 8px;
+  font-weight: 600;
+  padding: 0 16px;
+  border-radius: 7px;
   white-space: nowrap;
   flex-shrink: 0;
   transition: background-color var(--transition-fast), transform var(--transition-fast);

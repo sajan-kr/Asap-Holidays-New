@@ -91,13 +91,13 @@ const TRAVEL_STYLES = [
     title: 'Ocean & Coastal Cruises',
     summary: 'Balcony ocean staterooms with full-board dining and curated port shore days.',
     to: '/cruise-holidays',
-    image: '/src/assets/images/dest_thailand_bay_1797356483328.jpg',
+    image: '/src/assets/images/dest_ocean_cruise_1797359723118.jpg',
   },
   {
     title: 'Adventure & Culture',
     summary: 'Alpine passes, coral snorkelling, ancient temples, and culinary trails.',
     to: '/packages?category=Adventure',
-    image: '/src/assets/images/dest_japan_kyoto_1797356483332.jpg',
+    image: '/src/assets/images/dest_turkey_cappadocia_1797359722518.jpg',
   },
 ];
 
@@ -136,16 +136,16 @@ export default function HomePage() {
       activeTab === 'all'
         ? [...packages].sort((a, b) => (b.popularityScore || 0) - (a.popularityScore || 0))
         : packages.filter((p) => p.category === activeTab);
-    return list.slice(0, 6);
+    return list.slice(0, 8);
   }, [packages, activeTab]);
 
   const honeymoonPackages = useMemo(
-    () => packages.filter((p) => p.category === 'Honeymoon').slice(0, 3),
+    () => packages.filter((p) => p.category === 'Honeymoon').slice(0, 4),
     [packages]
   );
 
   const luxuryPackages = useMemo(
-    () => packages.filter((p) => p.category === 'Luxury').slice(0, 3),
+    () => packages.filter((p) => p.category === 'Luxury').slice(0, 4),
     [packages]
   );
 
@@ -178,15 +178,15 @@ export default function HomePage() {
           <div className="hero-top-grid">
             <div className="hero-copy-block">
               <div className="hero-kicker">Tailor-Made International &amp; India Holidays</div>
-              <h1>Your Dream Holiday. Beautifully Planned.</h1>
+              <h1>Extraordinary Journeys. Effortlessly Planned.</h1>
               <p>
-                Discover extraordinary destinations, personalized itineraries and unforgettable
+                Discover personalized holidays, remarkable destinations and seamless travel
                 experiences with ASAP Holidays.
               </p>
 
               <div className="hero-cta-row">
                 <Link to="/customize-trip" className="asap-btn asap-btn--primary">
-                  <Sparkles size={16} aria-hidden="true" />
+                  <Sparkles size={15} aria-hidden="true" />
                   Plan My Holiday
                 </Link>
                 <Link to="/packages" className="hero-ghost-btn">
@@ -341,7 +341,7 @@ export default function HomePage() {
           </div>
 
           {loading ? (
-            <LoadingGrid count={6} />
+            <LoadingGrid count={8} />
           ) : error ? (
             <ErrorState message={error} onRetry={refreshCatalog} />
           ) : (
@@ -512,7 +512,7 @@ export default function HomePage() {
         <div className="asap-container">
           <div className="asap-section-header">
             <div>
-              <div className="asap-section-kicker">Signature Collection</div>
+              <div className="asap-section-kicker" style={{ color: '#ffb866' }}>Signature Collection</div>
               <h2 className="asap-section-title" style={{ color: '#ffffff' }}>
                 Luxury Travel Experiences
               </h2>

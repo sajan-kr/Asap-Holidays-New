@@ -10,7 +10,7 @@ import { useSeo } from '../hooks/useSeo';
 import { formatInr } from '../services/api';
 import './PackageListingPage.css';
 
-const PAGE_SIZE = 9;
+const PAGE_SIZE = 12;
 const FILTER_STORAGE_KEY = 'asap_pkg_filters_v2';
 
 function readStoredFilters() {
@@ -239,6 +239,129 @@ export default function PackageListingPage({
     }
     setSearchParams({}, { replace: true });
   };
+
+  const activeFilters = useMemo(() => {
+    const chips = [];
+    if (query.trim()) {
+      chips.push({
+        id: 'query',
+        label: `Search: "${query.trim()}"`,
+        onRemove: () => {
+          setQuery('');
+          setCurrentPage(1);
+        },
+      });
+    }
+    if (tripScope !== 'all') {
+      chips.push({
+        id: 'scope',
+        label: tripScope === 'international' ? 'International' : 'Domestic India',
+        onRemove: () => {
+          setTripScope('all');
+          setCurrentPage(1);
+        },
+      });
+    }
+    if (presetCategory === 'all' && category !== 'all') {
+      chips.push({
+        id: 'category',
+        label: `Style: ${category}`,
+        onRemove: () => {
+          setCategory('all');
+          setCurrentPage(1);
+        },
+      });
+    }
+    if (durationFilter !== 'all') {
+      const durationLabel =
+        durationFilter === 'short'
+          ? '3 – 5 Nights'
+          : durationFilter === 'medium'
+          ? '6 – 7 Nights'
+          : '8+ Nights';
+      chips.push({
+        id: 'duration',
+        label: `Duration: ${durationLabel}`,
+        onRemove: () => {
+          setDurationFilter('all');
+          setCurrentPage(1);
+        },
+      });
+    }
+    if (hotelFilter !== 'all') {
+      chips.push({
+        id: 'hotel',
+        label: `Stay: ${hotelFilter}`,
+        onRemove: () => {
+          setHotelFilter('all');
+          setCurrentPage(1);
+        },
+      });
+    }
+    if (maxBudget < 275000) {
+      chips.push({
+        id: 'budget',
+        label: `Under ${formatInr(maxBudget)}`,
+        onRemove: () => {
+          setMaxBudget(275000);
+          setCurrentPage(1);
+        },
+      });
+    }
+    if (minRating > 0) {
+      chips.push({
+        id: 'rating',
+        label: `${minRating}+ Stars`,
+        onRemove: () => {
+          setMinRating(0);
+          setCurrentPage(1);
+        },
+      });
+    }
+    if (flightsOnly) {
+      chips.push({
+        id: 'flights',
+        label: 'Flights Included',
+        onRemove: () => {
+          setFlightsOnly(false);
+          setCurrentPage(1);
+        },
+      });
+    }
+    if (mealsOnly) {
+      chips.push({
+        id: 'meals',
+        label: 'Meals Included',
+        onRemove: () => {
+          setMealsOnly(false);
+          setCurrentPage(1);
+        },
+      });
+    }
+    if (sightseeingOnly) {
+      chips.push({
+        id: 'sightseeing',
+        label: 'Sightseeing Included',
+        onRemove: () => {
+          setSightseeingOnly(false);
+          setCurrentPage(1);
+        },
+      });
+    }
+    return chips;
+  }, [
+    query,
+    tripScope,
+    presetCategory,
+    category,
+    durationFilter,
+    hotelFilter,
+    maxBudget,
+    minRating,
+    flightsOnly,
+    mealsOnly,
+    sightseeingOnly,
+  ]);
 
   const filterPanelContent = (
     <div className="pkg-filter-groups">
@@ -507,8 +630,32 @@ export default function PackageListingPage({
               </div>
             </div>
 
+            {activeFilters.length > 0 && (
+              <div className="pkg-active-chips-bar" aria-label="Active package filters">
+                {activeFilters.map((chip) => (
+                  <button
+                    key={chip.id}
+                    type="button"
+                    className="pkg-active-chip"
+                    onClick={chip.onRemove}
+                    aria-label={`Remove ${chip.label} filter`}
+                  >
+                    <span>{chip.label}</span>
+                    <X size={13} aria-hidden="true" />
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  className="pkg-clear-all-chip"
+                  onClick={clearAllFilters}
+                >
+                  Clear All Filters
+                </button>
+              </div>
+            )}
+
             {loading ? (
-              <LoadingGrid count={6} />
+              <LoadingGrid count={9} />
             ) : error ? (
               <ErrorState message={error} onRetry={refreshCatalog} />
             ) : visiblePackages.length === 0 ? (
