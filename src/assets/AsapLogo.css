@@ -1,0 +1,48 @@
+.asap-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.asap-brand-mark {
+  display: block;
+  flex-shrink: 0;
+}
+
+.asap-brand--sm .asap-brand-mark {
+  width: 28px;
+  height: 28px;
+}
+
+.asap-brand-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-family: var(--font-display);
+  font-size: 19px;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.asap-brand--sm .asap-brand-wordmark {
+  font-size: 17px;
+}
+
+.asap-brand-wordmark strong {
+  font-weight: 800;
+}
+
+.asap-brand-wordmark span {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.asap-brand--light .asap-brand-wordmark strong {
+  color: var(--color-secondary);
+}
+
+.asap-brand--dark .asap-brand-wordmark strong {
+  color: #ffffff;
+}

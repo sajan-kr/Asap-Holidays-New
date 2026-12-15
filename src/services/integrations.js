@@ -15,7 +15,7 @@ export const INTEGRATION_POINTS = [
     title: 'Hotel & Resort Inventory API',
     providers: 'Hotelbeds / Expedia Rapid / Amadeus Hotel',
     behavior:
-      'Catalog displays curated sample starting rates; live room allotment and dynamic rates plug into /server/integrations.ts.',
+      'Catalog displays curated sample starting rates; live room allotment and dynamic rates plug into /server/integrations.js.',
   },
   {
     key: 'flightNdc',

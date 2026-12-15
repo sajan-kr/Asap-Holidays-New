@@ -4,12 +4,12 @@ import { Check, CheckCircle2, ChevronLeft, ChevronRight, Minus, Plus, RotateCcw 
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { useTravelData } from '../context/TravelDataContext';
-import { CUSTOMIZER_PREFERENCES, DEPARTURE_CITIES } from '../data/staticContent';
+import { CUSTOMIZER_ACTIVITIES, CUSTOMIZER_PREFERENCES, DEPARTURE_CITIES } from '../data/staticContent';
 import { useSeo } from '../hooks/useSeo';
 import { api, formatInr } from '../services/api';
 import './CustomizeTripPage.css';
 
-const STORAGE_KEY = 'asap_custom_trip_draft_v1';
+const STORAGE_KEY = 'asap_custom_trip_draft_v2';
 
 const STEP_LABELS = [
   'Destination',
@@ -17,12 +17,15 @@ const STEP_LABELS = [
   'Travel Dates',
   'Travellers',
   'Duration',
-  'Hotel Category',
+  'Hotel Tier',
+  'Activities',
   'Preferences',
   'Budget',
-  'Contact Details',
-  'Review & Submit',
+  'Contact Info',
+  'Trip Summary',
 ];
+
+const TOTAL_STEPS = STEP_LABELS.length;
 
 export default function CustomizeTripPage() {
   const [searchParams] = useSearchParams();
@@ -31,9 +34,9 @@ export default function CustomizeTripPage() {
   const { showToast } = useToast();
 
   useSeo({
-    title: 'Customize Your Trip | 10-Step Holiday Planner | ASAP Holidays',
+    title: 'Customize Your Trip | 11-Step Holiday Planner | ASAP Holidays',
     description:
-      'Build a tailor-made holiday itinerary step by step. Choose your destination, departure city, nights, hotel tier, and budget for an instant sample estimate.',
+      'Build a tailor-made holiday itinerary step by step. Choose your destination, departure city, nights, hotel tier, activities, and budget for an instant sample estimate.',
   });
 
   const [step, setStep] = useState(1);
@@ -55,6 +58,10 @@ export default function CustomizeTripPage() {
           destination: preDest || parsed.destination || 'Maldives',
           durationNights: searchParams.get('nights') ? preNights : parsed.durationNights || 5,
           hotelCategory: searchParams.get('hotel') ? preHotel : parsed.hotelCategory || '4 Star',
+          activities: Array.isArray(parsed.activities) ? parsed.activities : ['Snorkeling, Diving & Lagoon Cruises'],
+          preferences: Array.isArray(parsed.preferences)
+            ? parsed.preferences
+            : ['Private Pool Villa / Luxury Stay', 'Relaxed Leisure Pacing'],
         };
       }
     } catch {
@@ -69,6 +76,7 @@ export default function CustomizeTripPage() {
       children: 0,
       durationNights: preNights,
       hotelCategory: preHotel,
+      activities: ['Snorkeling, Diving & Lagoon Cruises'],
       preferences: ['Private Pool Villa / Luxury Stay', 'Relaxed Leisure Pacing'],
       budgetInr: 150000,
       name: user?.name || '',
@@ -91,14 +99,13 @@ export default function CustomizeTripPage() {
     if (formError) setFormError('');
   };
 
-  const togglePreference = (pref) => {
+  const toggleListItem = (field, item) => {
     setDraft((prev) => {
-      const exists = prev.preferences.includes(pref);
+      const list = Array.isArray(prev[field]) ? prev[field] : [];
+      const exists = list.includes(item);
       return {
         ...prev,
-        preferences: exists
-          ? prev.preferences.filter((item) => item !== pref)
-          : [...prev.preferences, pref],
+        [field]: exists ? list.filter((entry) => entry !== item) : [...list, item],
       };
     });
   };
@@ -123,10 +130,11 @@ export default function CustomizeTripPage() {
         : draft.hotelCategory === '3 Star'
         ? 0.82
         : 1;
-    const perAdult = Math.round(basePerNight * draft.durationNights * tierFactor);
+    const activitiesPerPerson = (draft.activities?.length || 0) * 3800;
+    const perAdult = Math.round(basePerNight * draft.durationNights * tierFactor) + activitiesPerPerson;
     const perChild = Math.round(perAdult * 0.62);
     return draft.adults * perAdult + draft.children * perChild;
-  }, [selectedDestObj, draft.durationNights, draft.hotelCategory, draft.adults, draft.children]);
+  }, [selectedDestObj, draft.durationNights, draft.hotelCategory, draft.adults, draft.children, draft.activities]);
 
   const validateStep = (currentStep) => {
     if (currentStep === 1 && !draft.destination.trim()) {
@@ -138,7 +146,7 @@ export default function CustomizeTripPage() {
     if (currentStep === 3 && !draft.travelDate) {
       return 'Please pick a preferred departure date (you can mark it flexible below).';
     }
-    if (currentStep === 9) {
+    if (currentStep === 10) {
       if (!draft.name.trim()) return 'Please enter your full name.';
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(draft.email.trim())) {
         return 'Please enter a valid email address.';
@@ -155,7 +163,7 @@ export default function CustomizeTripPage() {
       return;
     }
     setFormError('');
-    setStep((s) => Math.min(10, s + 1));
+    setStep((s) => Math.min(TOTAL_STEPS, s + 1));
   };
 
   const handlePrev = () => {
@@ -164,9 +172,9 @@ export default function CustomizeTripPage() {
   };
 
   const handleSubmit = async () => {
-    const err = validateStep(9);
+    const err = validateStep(10);
     if (err) {
-      setStep(9);
+      setStep(10);
       setFormError(err);
       return;
     }
@@ -187,6 +195,7 @@ export default function CustomizeTripPage() {
           durationNights: draft.durationNights,
           hotelCategory: draft.hotelCategory,
           budgetInr: draft.budgetInr,
+          activities: draft.activities,
           preferences: draft.preferences,
           notes: draft.notes,
           estimatedQuoteInr,
@@ -272,7 +281,7 @@ export default function CustomizeTripPage() {
     );
   }
 
-  const progressPct = Math.round((step / 10) * 100);
+  const progressPct = Math.round((step / TOTAL_STEPS) * 100);
 
   return (
     <div className="custom-trip-page">
@@ -280,15 +289,21 @@ export default function CustomizeTripPage() {
         <div className="asap-container">
           <div className="custom-hero-top">
             <div>
-              <div className="asap-section-kicker">10-Step Interactive Trip Builder</div>
+              <div className="asap-section-kicker">{TOTAL_STEPS}-Step Interactive Trip Builder</div>
               <h1>Customize Your Holiday</h1>
             </div>
             <div className="custom-progress-meta tabular-nums">
-              Step {step} of 10 · {progressPct}% Complete
+              Step {step} of {TOTAL_STEPS} · {progressPct}% Complete
             </div>
           </div>
 
-          <div className="custom-progress-bar" role="progressbar" aria-valuenow={progressPct} aria-valuemin={0} aria-valuemax={100}>
+          <div
+            className="custom-progress-bar"
+            role="progressbar"
+            aria-valuenow={progressPct}
+            aria-valuemin={0}
+            aria-valuemax={100}
+          >
             <div className="custom-progress-fill" style={{ width: `${progressPct}%` }} />
           </div>
 
@@ -401,7 +416,7 @@ export default function CustomizeTripPage() {
               </div>
             )}
 
-            {/* Step 4: Select Adults and Children */}
+            {/* Step 4: Select Travellers */}
             {step === 4 && (
               <div className="custom-step-pane">
                 <h2>4. Who is travelling on this holiday?</h2>
@@ -458,7 +473,7 @@ export default function CustomizeTripPage() {
               </div>
             )}
 
-            {/* Step 5: Select Trip Duration */}
+            {/* Step 5: Duration */}
             {step === 5 && (
               <div className="custom-step-pane">
                 <h2>5. How many nights would you like to stay?</h2>
@@ -479,7 +494,7 @@ export default function CustomizeTripPage() {
               </div>
             )}
 
-            {/* Step 6: Select Hotel Category */}
+            {/* Step 6: Hotel Preferences */}
             {step === 6 && (
               <div className="custom-step-pane">
                 <h2>6. Select your preferred stay category</h2>
@@ -505,10 +520,37 @@ export default function CustomizeTripPage() {
               </div>
             )}
 
-            {/* Step 7: Select Travel Preferences */}
+            {/* Step 7: Activities */}
             {step === 7 && (
               <div className="custom-step-pane">
-                <h2>7. Pick experiences &amp; pacing preferences</h2>
+                <h2>7. Choose sightseeing &amp; activities to include</h2>
+                <p>Add guided excursions, cruises, or passes. Your sample estimate adjusts automatically.</p>
+                <div className="custom-option-grid">
+                  {CUSTOMIZER_ACTIVITIES.map((act) => {
+                    const active = draft.activities.includes(act.label);
+                    return (
+                      <button
+                        key={act.id}
+                        type="button"
+                        className={`custom-choice-card ${active ? 'is-selected' : ''}`}
+                        onClick={() => toggleListItem('activities', act.label)}
+                      >
+                        <strong className="custom-pref-title">
+                          {active && <Check size={15} />}
+                          {act.label}
+                        </strong>
+                        <small>{act.tag}</small>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Step 8: Travel Preferences */}
+            {step === 8 && (
+              <div className="custom-step-pane">
+                <h2>8. Pick experiences &amp; pacing preferences</h2>
                 <p>Select as many priorities as you like so our planner tailors your daily flow.</p>
                 <div className="custom-option-grid">
                   {CUSTOMIZER_PREFERENCES.map((pref) => {
@@ -518,7 +560,7 @@ export default function CustomizeTripPage() {
                         key={pref}
                         type="button"
                         className={`custom-choice-card ${active ? 'is-selected' : ''}`}
-                        onClick={() => togglePreference(pref)}
+                        onClick={() => toggleListItem('preferences', pref)}
                       >
                         <strong className="custom-pref-title">
                           {active && <Check size={15} />}
@@ -531,10 +573,10 @@ export default function CustomizeTripPage() {
               </div>
             )}
 
-            {/* Step 8: Select Budget */}
-            {step === 8 && (
+            {/* Step 9: Budget */}
+            {step === 9 && (
               <div className="custom-step-pane">
-                <h2>8. What is your comfortable total trip budget?</h2>
+                <h2>9. What is your comfortable total trip budget?</h2>
                 <p>Adjust your target overall budget so we balance hotel tiers and activities accordingly.</p>
                 <div className="custom-budget-box">
                   <div className="custom-budget-val tabular-nums">{formatInr(draft.budgetInr)}</div>
@@ -556,10 +598,10 @@ export default function CustomizeTripPage() {
               </div>
             )}
 
-            {/* Step 9: Contact Details */}
-            {step === 9 && (
+            {/* Step 10: Contact Info */}
+            {step === 10 && (
               <div className="custom-step-pane">
-                <h2>9. Where should we send your custom itinerary?</h2>
+                <h2>10. Where should we send your custom itinerary?</h2>
                 <p>No spam—used solely by an ASAP Holidays specialist to share your tailored quote.</p>
                 <div className="enquiry-form-grid">
                   <label className="enquiry-field">
@@ -602,10 +644,10 @@ export default function CustomizeTripPage() {
               </div>
             )}
 
-            {/* Step 10: Review & Submit */}
-            {step === 10 && (
+            {/* Step 11: Trip Summary & Submit */}
+            {step === 11 && (
               <div className="custom-step-pane">
-                <h2>10. Review &amp; Submit Your Trip Request</h2>
+                <h2>11. Trip Summary &amp; Submit Request</h2>
                 <p>Verify every detail below before sending your custom itinerary request.</p>
                 <div className="custom-review-table">
                   <div><span>Destination</span><strong>{draft.destination}</strong></div>
@@ -614,6 +656,7 @@ export default function CustomizeTripPage() {
                   <div><span>Travellers</span><strong>{draft.adults} Adults, {draft.children} Children</strong></div>
                   <div><span>Duration</span><strong>{draft.durationNights} Nights / {draft.durationNights + 1} Days</strong></div>
                   <div><span>Stay Category</span><strong>{draft.hotelCategory}</strong></div>
+                  <div><span>Activities</span><strong>{draft.activities.join(', ') || 'Advisor Recommended'}</strong></div>
                   <div><span>Target Budget</span><strong className="tabular-nums">{formatInr(draft.budgetInr)}</strong></div>
                   <div><span>Preferences</span><strong>{draft.preferences.join(', ') || 'Standard'}</strong></div>
                   <div><span>Contact</span><strong>{draft.name} · {draft.email} · {draft.phone}</strong></div>
@@ -632,7 +675,7 @@ export default function CustomizeTripPage() {
                 Previous
               </button>
 
-              {step < 10 ? (
+              {step < TOTAL_STEPS ? (
                 <button type="button" className="asap-btn asap-btn--primary" onClick={handleNext}>
                   Next Step
                   <ChevronRight size={16} />
@@ -661,6 +704,7 @@ export default function CustomizeTripPage() {
                 <li><span>Travellers</span><strong>{draft.adults} Adults, {draft.children} Children</strong></li>
                 <li><span>Duration</span><strong>{draft.durationNights} Nights</strong></li>
                 <li><span>Stay</span><strong>{draft.hotelCategory}</strong></li>
+                <li><span>Activities</span><strong>{draft.activities.length} selected</strong></li>
               </ul>
 
               <div className="custom-estimate-box">

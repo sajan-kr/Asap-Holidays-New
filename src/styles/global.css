@@ -63,8 +63,8 @@ img {
   max-width: var(--container-max);
   margin-left: auto;
   margin-right: auto;
-  padding-left: 24px;
-  padding-right: 24px;
+  padding-left: 64px;
+  padding-right: 64px;
 }
 
 .asap-section {
@@ -187,6 +187,13 @@ img {
   font-size: 12px;
   color: var(--color-ink-subtle);
   line-height: 1.4;
+}
+
+@media (max-width: 1080px) {
+  .asap-container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
 }
 
 @media (max-width: 768px) {

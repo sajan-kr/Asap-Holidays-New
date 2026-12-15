@@ -171,3 +171,74 @@ export const CUSTOMIZER_PREFERENCES = [
   'Kid-Friendly Attractions',
   'Candlelit / Celebration Dinner',
 ];
+
+export const CUSTOMIZER_ACTIVITIES = [
+  { id: 'act-water-sports', label: 'Snorkeling, Diving & Lagoon Cruises', tag: 'Water & Reef' },
+  { id: 'act-mountain-rail', label: 'Cable Cars & Scenic Alpine Trains', tag: 'Mountains' },
+  { id: 'act-desert-safari', label: 'Evening Desert Safari & Dune Dining', tag: 'Desert' },
+  { id: 'act-city-heritage', label: 'Guided Old-Town & Museum Walks', tag: 'Culture' },
+  { id: 'act-island-hop', label: 'Full-Day Catamaran & Island Hopping', tag: 'Islands' },
+  { id: 'act-wellness-spa', label: 'Couple Spa & Wellness Retreat Morning', tag: 'Leisure' },
+  { id: 'act-theme-parks', label: 'Theme Parks & Family Wildlife Reserves', tag: 'Family' },
+  { id: 'act-culinary', label: 'Street Food Tour & Sunset Dining', tag: 'Culinary' },
+];
+
+export const TOURISM_BOARD_PARTNERS = [
+  {
+    id: 'tb-maldives',
+    board: 'Visit Maldives',
+    tagline: 'Sunny Side of Life',
+    slug: 'maldives',
+    focus: 'Overwater atolls & coral reef escapes',
+  },
+  {
+    id: 'tb-swiss',
+    board: 'Switzerland Tourism',
+    tagline: 'Get Natural · Grand Train Tour',
+    slug: 'switzerland',
+    focus: 'Glacier Express & alpine passes',
+  },
+  {
+    id: 'tb-bali',
+    board: 'Wonderful Indonesia',
+    tagline: 'Bali & Beyond',
+    slug: 'bali',
+    focus: 'Ubud rice terraces & island villas',
+  },
+  {
+    id: 'tb-dubai',
+    board: 'Dubai Economy & Tourism',
+    tagline: 'Visit Dubai',
+    slug: 'dubai',
+    focus: 'Desert dunes, marinas & family parks',
+  },
+  {
+    id: 'tb-greece',
+    board: 'Visit Greece',
+    tagline: 'All Time Classic',
+    slug: 'greece',
+    focus: 'Athens heritage & Cycladic calderas',
+  },
+  {
+    id: 'tb-kerala',
+    board: 'Kerala Tourism',
+    tagline: "God's Own Country",
+    slug: 'kerala',
+    focus: 'Alleppey backwaters & Munnar tea hills',
+  },
+  {
+    id: 'tb-japan',
+    board: 'Japan National Tourism',
+    tagline: 'Endless Discovery',
+    slug: 'japan',
+    focus: 'Tokyo, Kyoto shrines & bullet trains',
+  },
+  {
+    id: 'tb-kashmir',
+    board: 'Jammu & Kashmir Tourism',
+    tagline: 'Paradise on Earth',
+    slug: 'kashmir',
+    focus: 'Dal Lake houseboats & Gulmarg snow',
+  },
+];
+
