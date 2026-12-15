@@ -1,5 +1,5 @@
 {
-  "catalogVersion": 4,
+  "catalogVersion": 5,
   "destinations": [
     {
       "id": "dest-maldives",
@@ -537,11 +537,11 @@
       "startingPriceInr": 54900,
       "visaPolicy": "Singapore e-visa (4–5 working days)",
       "currency": "SGD",
-      "image": "/src/assets/images/dest_dubai_desert_1797352476527.jpg",
+      "image": "/src/assets/images/dest_singapore_marina_1797359726321.jpg",
       "gallery": [
-        "/src/assets/images/dest_dubai_desert_1797352476527.jpg",
-        "/src/assets/images/dest_thailand_bay_1797356483328.jpg",
-        "/src/assets/images/hero_maldives_lagoon_1797352475012.jpg"
+        "/src/assets/images/dest_singapore_marina_1797359726321.jpg",
+        "/src/assets/images/dest_ocean_cruise_1797359723118.jpg",
+        "/src/assets/images/dest_bali_terraces_1797352477072.jpg"
       ],
       "highlights": [
         "Gardens by the Bay",
@@ -595,9 +595,9 @@
       "startingPriceInr": 142000,
       "visaPolicy": "Schengen tourist visa required",
       "currency": "EUR",
-      "image": "/src/assets/images/dest_santorini_sunset_1797352475397.jpg",
+      "image": "/src/assets/images/dest_italy_amalfi_1797359724052.jpg",
       "gallery": [
-        "/src/assets/images/dest_santorini_sunset_1797352475397.jpg",
+        "/src/assets/images/dest_italy_amalfi_1797359724052.jpg",
         "/src/assets/images/dest_europe_paris_1797356484431.jpg",
         "/src/assets/images/dest_swiss_alps_1797352475388.jpg"
       ],
@@ -769,11 +769,11 @@
       "startingPriceInr": 89500,
       "visaPolicy": "Turkey sticker or eligible e-visa",
       "currency": "TRY",
-      "image": "/src/assets/images/dest_dubai_desert_1797352476527.jpg",
+      "image": "/src/assets/images/dest_turkey_cappadocia_1797359722518.jpg",
       "gallery": [
-        "/src/assets/images/dest_dubai_desert_1797352476527.jpg",
+        "/src/assets/images/dest_turkey_cappadocia_1797359722518.jpg",
         "/src/assets/images/dest_santorini_sunset_1797352475397.jpg",
-        "/src/assets/images/dest_europe_paris_1797356484431.jpg"
+        "/src/assets/images/dest_italy_amalfi_1797359724052.jpg"
       ],
       "highlights": [
         "Cappadocia sunrise balloons",
@@ -1685,11 +1685,11 @@
       "startingPriceInr": 31900,
       "visaPolicy": "Domestic India (valid photo ID)",
       "currency": "INR",
-      "image": "/src/assets/images/dest_thailand_bay_1797356483328.jpg",
+      "image": "/src/assets/images/dest_andaman_beach_1797359725255.jpg",
       "gallery": [
-        "/src/assets/images/dest_thailand_bay_1797356483328.jpg",
+        "/src/assets/images/dest_andaman_beach_1797359725255.jpg",
         "/src/assets/images/hero_maldives_lagoon_1797352475012.jpg",
-        "/src/assets/images/dest_kerala_backwaters_1797356481980.jpg"
+        "/src/assets/images/dest_ocean_cruise_1797359723118.jpg"
       ],
       "highlights": [
         "Radhanagar Beach sunset",
@@ -1743,11 +1743,11 @@
       "startingPriceInr": 19900,
       "visaPolicy": "Domestic India (valid photo ID)",
       "currency": "INR",
-      "image": "/src/assets/images/dest_kashmir_valley_1797352475776.jpg",
+      "image": "/src/assets/images/dest_himachal_spiti_1797359725737.jpg",
       "gallery": [
+        "/src/assets/images/dest_himachal_spiti_1797359725737.jpg",
         "/src/assets/images/dest_kashmir_valley_1797352475776.jpg",
-        "/src/assets/images/dest_swiss_alps_1797352475388.jpg",
-        "/src/assets/images/dest_rajasthan_palace_1797356481741.jpg"
+        "/src/assets/images/dest_swiss_alps_1797352475388.jpg"
       ],
       "highlights": [
         "Solang Valley & Atal Tunnel",
@@ -3220,11 +3220,11 @@
       "flightsIncluded": false,
       "mealsIncluded": true,
       "sightseeingIncluded": true,
-      "image": "/src/assets/images/dest_thailand_bay_1797356483328.jpg",
+      "image": "/src/assets/images/dest_andaman_beach_1797359725255.jpg",
       "gallery": [
-        "/src/assets/images/dest_thailand_bay_1797356483328.jpg",
+        "/src/assets/images/dest_andaman_beach_1797359725255.jpg",
         "/src/assets/images/hero_maldives_lagoon_1797352475012.jpg",
-        "/src/assets/images/dest_kerala_backwaters_1797356481980.jpg"
+        "/src/assets/images/dest_ocean_cruise_1797359723118.jpg"
       ],
       "shortSummary": "High-speed island ferries to Havelock and Neil with Radhanagar sunsets and beginner scuba discovery.",
       "highlights": [
@@ -3413,7 +3413,7 @@
       "flightsIncluded": false,
       "mealsIncluded": true,
       "sightseeingIncluded": true,
-      "image": "/src/assets/images/hero_maldives_lagoon_1797352475012.jpg",
+      "image": "/src/assets/images/dest_ocean_cruise_1797359723118.jpg",
       "gallery": [
         "/src/assets/images/hero_maldives_lagoon_1797352475012.jpg",
         "/src/assets/images/dest_thailand_bay_1797356483328.jpg",
@@ -3821,7 +3821,7 @@
       "flightsIncluded": false,
       "mealsIncluded": true,
       "sightseeingIncluded": true,
-      "image": "/src/assets/images/hero_maldives_lagoon_1797352475012.jpg",
+      "image": "/src/assets/images/dest_andaman_beach_1797359725255.jpg",
       "gallery": [
         "/src/assets/images/hero_maldives_lagoon_1797352475012.jpg",
         "/src/assets/images/dest_santorini_sunset_1797352475397.jpg",
@@ -4014,9 +4014,9 @@
       "flightsIncluded": false,
       "mealsIncluded": true,
       "sightseeingIncluded": true,
-      "image": "/src/assets/images/dest_santorini_sunset_1797352475397.jpg",
+      "image": "/src/assets/images/dest_italy_amalfi_1797359724052.jpg",
       "gallery": [
-        "/src/assets/images/dest_santorini_sunset_1797352475397.jpg",
+        "/src/assets/images/dest_italy_amalfi_1797359724052.jpg",
         "/src/assets/images/dest_europe_paris_1797356484431.jpg",
         "/src/assets/images/dest_swiss_alps_1797352475388.jpg"
       ],
@@ -5784,11 +5784,11 @@
       "flightsIncluded": false,
       "mealsIncluded": true,
       "sightseeingIncluded": true,
-      "image": "/src/assets/images/dest_dubai_desert_1797352476527.jpg",
+      "image": "/src/assets/images/dest_singapore_marina_1797359726321.jpg",
       "gallery": [
-        "/src/assets/images/dest_dubai_desert_1797352476527.jpg",
-        "/src/assets/images/dest_thailand_bay_1797356483328.jpg",
-        "/src/assets/images/hero_maldives_lagoon_1797352475012.jpg"
+        "/src/assets/images/dest_singapore_marina_1797359726321.jpg",
+        "/src/assets/images/dest_ocean_cruise_1797359723118.jpg",
+        "/src/assets/images/dest_bali_terraces_1797352477072.jpg"
       ],
       "shortSummary": "Seamless family loop covering Universal Studios Sentosa, Night Safari trams, and Gardens by the Bay domes.",
       "highlights": [
@@ -6556,11 +6556,11 @@
       "flightsIncluded": false,
       "mealsIncluded": true,
       "sightseeingIncluded": true,
-      "image": "/src/assets/images/dest_kashmir_valley_1797352475776.jpg",
+      "image": "/src/assets/images/dest_himachal_spiti_1797359725737.jpg",
       "gallery": [
+        "/src/assets/images/dest_himachal_spiti_1797359725737.jpg",
         "/src/assets/images/dest_kashmir_valley_1797352475776.jpg",
-        "/src/assets/images/dest_swiss_alps_1797352475388.jpg",
-        "/src/assets/images/dest_rajasthan_palace_1797356481741.jpg"
+        "/src/assets/images/dest_swiss_alps_1797352475388.jpg"
       ],
       "shortSummary": "Scenic pine valleys, Kufri pony meadows, Solang adventure snow zone, and Atal Tunnel drive to Sissu.",
       "highlights": [
@@ -7984,11 +7984,11 @@
       "flightsIncluded": false,
       "mealsIncluded": true,
       "sightseeingIncluded": true,
-      "image": "/src/assets/images/dest_thailand_bay_1797356483328.jpg",
+      "image": "/src/assets/images/dest_andaman_beach_1797359725255.jpg",
       "gallery": [
-        "/src/assets/images/dest_thailand_bay_1797356483328.jpg",
+        "/src/assets/images/dest_andaman_beach_1797359725255.jpg",
         "/src/assets/images/hero_maldives_lagoon_1797352475012.jpg",
-        "/src/assets/images/dest_kerala_backwaters_1797356481980.jpg"
+        "/src/assets/images/dest_ocean_cruise_1797359723118.jpg"
       ],
       "shortSummary": "Easy ferry transfers, glass-bottom boat coral viewing, and sunset shoreline walks suited for kids and grandparents.",
       "highlights": [
@@ -9605,9 +9605,9 @@
       "flightsIncluded": false,
       "mealsIncluded": true,
       "sightseeingIncluded": true,
-      "image": "/src/assets/images/dest_santorini_sunset_1797352475397.jpg",
+      "image": "/src/assets/images/dest_italy_amalfi_1797359724052.jpg",
       "gallery": [
-        "/src/assets/images/dest_santorini_sunset_1797352475397.jpg",
+        "/src/assets/images/dest_italy_amalfi_1797359724052.jpg",
         "/src/assets/images/dest_europe_paris_1797356484431.jpg",
         "/src/assets/images/dest_swiss_alps_1797352475388.jpg"
       ],
@@ -12935,11 +12935,11 @@
       "flightsIncluded": false,
       "mealsIncluded": true,
       "sightseeingIncluded": true,
-      "image": "/src/assets/images/dest_dubai_desert_1797352476527.jpg",
+      "image": "/src/assets/images/dest_turkey_cappadocia_1797359722518.jpg",
       "gallery": [
-        "/src/assets/images/dest_dubai_desert_1797352476527.jpg",
+        "/src/assets/images/dest_turkey_cappadocia_1797359722518.jpg",
         "/src/assets/images/dest_santorini_sunset_1797352475397.jpg",
-        "/src/assets/images/dest_europe_paris_1797356484431.jpg"
+        "/src/assets/images/dest_italy_amalfi_1797359724052.jpg"
       ],
       "shortSummary": "Cave hotel mornings in Cappadocia, Roman ruins of Ephesus, Pamukkale travertines, and Istanbul’s Grand Bazaar.",
       "highlights": [
@@ -14374,11 +14374,11 @@
       "flightsIncluded": true,
       "mealsIncluded": true,
       "sightseeingIncluded": true,
-      "image": "/src/assets/images/dest_dubai_desert_1797352476527.jpg",
+      "image": "/src/assets/images/dest_ocean_cruise_1797359723118.jpg",
       "gallery": [
-        "/src/assets/images/dest_dubai_desert_1797352476527.jpg",
-        "/src/assets/images/dest_thailand_bay_1797356483328.jpg",
-        "/src/assets/images/hero_maldives_lagoon_1797352475012.jpg"
+        "/src/assets/images/dest_singapore_marina_1797359726321.jpg",
+        "/src/assets/images/dest_ocean_cruise_1797359723118.jpg",
+        "/src/assets/images/dest_bali_terraces_1797352477072.jpg"
       ],
       "shortSummary": "Combine two hotel nights in Singapore with a three-night ocean-view cabin sailing to Penang with full dining aboard.",
       "highlights": [
@@ -14782,7 +14782,7 @@
       "flightsIncluded": false,
       "mealsIncluded": true,
       "sightseeingIncluded": true,
-      "image": "/src/assets/images/hero_maldives_lagoon_1797352475012.jpg",
+      "image": "/src/assets/images/dest_andaman_beach_1797359725255.jpg",
       "gallery": [
         "/src/assets/images/hero_maldives_lagoon_1797352475012.jpg",
         "/src/assets/images/dest_thailand_bay_1797356483328.jpg",

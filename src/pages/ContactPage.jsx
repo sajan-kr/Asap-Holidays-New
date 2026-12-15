@@ -38,14 +38,14 @@ export default function ContactPage() {
                 <Phone size={18} />
                 <div>
                   <strong>Phone &amp; WhatsApp Desk</strong>
-                  <span>+91 98200 12345 (Sample Contact)</span>
+                  <span>+91-9205129996</span>
                 </div>
               </div>
               <div className="contact-card">
                 <Mail size={18} />
                 <div>
                   <strong>Email Planning Team</strong>
-                  <span>hello@asapholidays.example.com</span>
+                  <span>web@asapholidays.com</span>
                 </div>
               </div>
               <div className="contact-card">

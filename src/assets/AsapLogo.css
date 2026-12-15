@@ -1,3 +1,46 @@
+/* logo start */
+.asap-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.asap-brand-logo {
+  display: block;
+  width: 180px;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* Small Logo */
+.asap-brand--small .asap-brand-logo {
+  width: 140px;
+}
+
+/* Large Logo */
+.asap-brand--large .asap-brand-logo {
+  width: 210px;
+}
+
+/* Tablet */
+@media (max-width: 991px) {
+  .asap-brand-logo {
+    width: 160px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  .asap-brand-logo {
+    width: 135px;
+  }
+}
+
+/* logo close */
+
 .asap-brand {
   display: inline-flex;
   align-items: center;

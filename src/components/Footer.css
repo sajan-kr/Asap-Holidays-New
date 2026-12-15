@@ -1,4 +1,9 @@
 /* Level 1: Pre-Footer Consultation Banner */
+span.asap-brand.asap-brand--dark.asap-brand--md {
+    background: #fff;
+    padding: 14px 16px;
+    border-radius: 6px;
+}
 .pre-footer-banner {
   background: var(--color-bg-warm);
   border-top: 1px solid #f3e5d4;

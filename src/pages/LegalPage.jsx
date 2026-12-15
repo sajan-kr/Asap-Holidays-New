@@ -82,7 +82,7 @@ export default function LegalPage({ type = 'privacy' }) {
                 </p>
                 <h2>4. Enquiries &amp; Deletion Requests</h2>
                 <p>
-                  You may contact our concierge team at hello@asapholidays.example.com to update or
+                  You may contact our concierge team at web@asapholidays.com to update or
                   remove any stored enquiry record.
                 </p>
               </>

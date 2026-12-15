@@ -90,13 +90,13 @@ export default function Navbar() {
               <Headphones size={13} aria-hidden="true" />
               <span>Customer Support</span>
             </Link>
-            <a href="tel:+919820012345" className="asap-utility-item">
+            <a href="tel:+91-9205129996" className="asap-utility-item">
               <Phone size={13} aria-hidden="true" />
-              <span>+91 98200 12345 (Sample Desk)</span>
+              <span>+91-9205129996</span>
             </a>
-            <a href="mailto:hello@asapholidays.example.com" className="asap-utility-item">
+            <a href="mailto:web@asapholidays.com" className="asap-utility-item">
               <Mail size={13} aria-hidden="true" />
-              <span>hello@asapholidays.example.com</span>
+              <span>web@asapholidays.com</span>
             </a>
           </div>
 
@@ -411,11 +411,11 @@ export default function Navbar() {
           <div className="asap-mobile-drawer" role="dialog" aria-label="Mobile navigation">
             <div className="asap-mobile-drawer-inner">
               <div className="asap-mobile-support-card">
-                <a href="tel:+919820012345">
-                  <Phone size={14} /> +91 98200 12345
+                <a href="tel:+91-9205129996">
+                  <Phone size={14} /> +91-9205129996
                 </a>
-                <a href="mailto:hello@asapholidays.example.com">
-                  <Mail size={14} /> hello@asapholidays.example.com
+                <a href="mailto:web@asapholidays.com">
+                  <Mail size={14} /> web@asapholidays.com
                 </a>
               </div>
 

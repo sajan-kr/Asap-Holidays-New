@@ -119,15 +119,15 @@ export default function Footer() {
               <ul className="asap-footer-contact">
                 <li>
                   <Phone size={14} aria-hidden="true" />
-                  <a href="tel:+919820012345">+91 98200 12345 (Sample Desk)</a>
+                  <a href="tel: +91-9205129996"> +91-9205129996</a>
                 </li>
                 <li>
                   <Mail size={14} aria-hidden="true" />
-                  <a href="mailto:hello@asapholidays.example.com">hello@asapholidays.example.com</a>
+                  <a href="mailto:web@asapholidays.com">web@asapholidays.com</a>
                 </li>
                 <li>
                   <MapPin size={14} aria-hidden="true" />
-                  <span>MG Road, Bengaluru · Mumbai · New Delhi</span>
+                  <span>Unit 203-212, Second Floor, HL Wings, Dwarka Sector-11, Pocket-04, Delhi-75</span>
                 </li>
               </ul>
 
